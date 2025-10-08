@@ -15,16 +15,23 @@ from agent_framework.azure import AzureAIAgentClient
 from azure.identity.aio import AzureCliCredential
 
 # Step 1: Load configuration from environment variables
+# Step 1: Load configuration from environment variables
 # DevUI automatically loads .env files from agent directory or parent entities directory
-# No manual loading needed - just use os.getenv() with fallback values
-project_endpoint = os.getenv(
-    "AZURE_AI_FOUNDRY_PROJECT_ENDPOINT",
-    "https://agents-foundry.services.ai.azure.com/api/projects/agents-project"  # fallback
-)
-model_deployment_name = os.getenv(
-    "AZURE_AI_FOUNDRY_MODEL_DEPLOYMENT_NAME",
-    "gpt-5"  # fallback
-)
+# No fallback values - learners must configure .env file (security best practice)
+project_endpoint = os.getenv("AZURE_AI_FOUNDRY_PROJECT_ENDPOINT")
+model_deployment_name = os.getenv("AZURE_AI_FOUNDRY_MODEL_DEPLOYMENT_NAME")
+
+# Validate required environment variables
+if not project_endpoint:
+    raise ValueError(
+        "❌ AZURE_AI_FOUNDRY_PROJECT_ENDPOINT environment variable not set.\n"
+        "💡 Solution: Copy .env.template to .env and configure your Azure AI Foundry endpoint."
+    )
+if not model_deployment_name:
+    raise ValueError(
+        "❌ AZURE_AI_FOUNDRY_MODEL_DEPLOYMENT_NAME environment variable not set.\n"
+        "💡 Solution: Copy .env.template to .env and configure your model deployment name."
+    )
 
 # Step 2: Authenticate with Azure CLI (uses existing 'az login' session)
 # NO API keys needed - leverages existing Azure CLI authentication

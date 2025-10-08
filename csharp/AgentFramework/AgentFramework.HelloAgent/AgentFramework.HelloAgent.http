@@ -1,0 +1,6 @@
+@AgentFramework.HelloAgent_HostAddress = http://localhost:5168
+
+GET {{AgentFramework.HelloAgent_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

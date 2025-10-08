@@ -438,6 +438,55 @@ aspire update
 
 ## House Conventions
 
+### Configuration Best Practices
+
+**CRITICAL SECURITY RULE**: Never use fallback values for environment variables in code.
+
+**Why**: Fallback values in code can lead to accidentally committing sensitive configuration (endpoints, model names, project IDs) to public repositories. This violates security best practices and can expose sensitive information.
+
+**Required Pattern** (Python):
+```python
+import os
+
+# ❌ WRONG - Never do this
+endpoint = os.getenv("AZURE_ENDPOINT", "https://default-endpoint.com")
+
+# ✅ CORRECT - Always validate without fallbacks
+endpoint = os.getenv("AZURE_ENDPOINT")
+if not endpoint:
+    raise ValueError(
+        "❌ AZURE_ENDPOINT environment variable not set.\n"
+        "💡 Solution: Copy .env.template to .env and configure your endpoint."
+    )
+```
+
+**Required Pattern** (C#):
+```csharp
+// ❌ WRONG - Never do this
+var endpoint = Environment.GetEnvironmentVariable("AZURE_ENDPOINT") ?? "https://default-endpoint.com";
+
+// ✅ CORRECT - Always validate without fallbacks
+var endpoint = Environment.GetEnvironmentVariable("AZURE_ENDPOINT");
+if (string.IsNullOrEmpty(endpoint))
+{
+    throw new InvalidOperationException(
+        "❌ AZURE_ENDPOINT environment variable not set.\n" +
+        "💡 Solution: Copy .env.template to .env and configure your endpoint."
+    );
+}
+```
+
+**Template Files**:
+- Every agent/workflow directory MUST have a `.env.template` file
+- The template file shows users exactly what environment variables are required
+- Users copy `.env.template` to `.env` and fill in their actual values
+- `.env` files are in `.gitignore` and never committed
+
+**Error Messages**:
+- Must clearly state which environment variable is missing
+- Must point users to the `.env.template` file
+- Must provide actionable solutions
+
 ### Naming & Layout
 
 - **Agents**: `agents/<agent_name>/` (snake_case)
@@ -450,6 +499,7 @@ aspire update
 - **Azure CLI Auth Failures**: Return clear message: "Azure CLI session expired. Run `az login`"
 - **Network Timeouts**: 30-second timeout with distinction between auth/network errors
 - **Telemetry**: All errors emit structured OpenTelemetry events
+- **Environment Variables**: NEVER use fallback values in code. Always validate required environment variables are set and provide actionable error messages directing users to `.env.template` files
 
 ### Testing Style
 
@@ -485,6 +535,7 @@ aspire update
 - **Python**: `.env` files (auto-loaded by DevUI)
 - **C#**: `appsettings.json` or `IConfiguration`
 - **Secrets**: Azure Key Vault or `dotnet user-secrets` (NEVER commit keys)
+- **CRITICAL RULE**: NEVER use fallback values in `os.getenv()` or similar. Always validate environment variables are set and provide clear error messages pointing to `.env.template` files. This prevents accidentally committing sensitive configuration to public repositories.
 
 ---
 

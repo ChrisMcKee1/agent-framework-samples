@@ -98,7 +98,125 @@ async with AzureCliCredential() as credential:
 **References**:
 - [Azure AI Foundry Agent Code Samples](https://learn.microsoft.com/en-us/agent-framework/user-guide/agents/agent-types/azure-ai-foundry-agent)
 
-### 4. OpenTelemetry Observability Integration
+### 4. C# Implementation Architecture: Web APIs + Aspire + Blazor (NEW DECISION)
+
+**Context**: Original plan specified console applications for C# (tasks T016-T017). During implementation, pivoted to Web API architecture for better frontend integration.
+
+**Finding**: C# agent samples implemented as ASP.NET Core Web APIs orchestrated by .NET Aspire 9.5:
+
+**Architecture Components**:
+1. **Agent Web APIs**: Each agent (HelloAgent, AzureFoundryAgent) is a separate Web API service
+   - Minimal API pattern with `/chat` endpoint
+   - Health checks at `/health` and `/alive` for Aspire integration
+   - OpenAPI specification at `/openapi` (development only)
+
+2. **Dependency Injection with Singleton Pattern**:
+   - `PersistentAgentsClient` registered as singleton (created once, reused for app lifetime)
+   - `AIAgent` registered as singleton (created at startup, not per-request)
+   - Agents injected into minimal API endpoints via constructor injection
+   - **Performance benefit**: No per-request agent creation overhead
+
+3. **Aspire Orchestration**:
+   - AppHost project orchestrates all services
+   - ServiceDefaults provide health checks, OpenTelemetry, service discovery
+   - Dashboard at `https://localhost:17189` for monitoring
+   - Health check dependencies: services wait for dependencies to be healthy
+
+4. **Configuration Management**:
+   - **User secrets** for sensitive configuration (NOT .env files - .NET best practice)
+   - `appsettings.json` for templates/examples only (never commit secrets)
+   - Configuration validation at startup with clear error messages
+   - Example commands:
+     ```powershell
+     dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.HelloAgent
+     dotnet user-secrets set "AzureAIFoundry:ModelDeploymentName" "gpt-4o-mini" --project AgentFramework.HelloAgent
+     ```
+
+5. **Blazor Frontend** (AgentFramework.Web):
+   - Consumes agent APIs via HttpClient
+   - Agent selection UI (dropdown for HelloAgent, AzureFoundryAgent)
+   - Chat interface with message input/response display
+   - Error handling for HTTP errors (404, 429, 500, 504)
+   - Telemetry display (response time, agent name, model used)
+
+**Decision**: Use **Web API + Aspire + Blazor architecture** for C# samples instead of console applications
+
+**Rationale**:
+1. **Frontend Integration**: Web APIs enable Blazor UI to consume agent services (user requirement: "wire up to our web front end application")
+2. **Production-Ready Patterns**: Demonstrates real-world architecture (RESTful APIs, health checks, observability)
+3. **C# Idioms**: Proper dependency injection, singleton lifecycle, minimal API pattern
+4. **Aspire Benefits**: Built-in health checks, OpenTelemetry, service discovery, dashboard visualization
+5. **Dual-Language Parity**: Both Python (DevUI) and C# (Blazor) have interactive testing interfaces
+6. **Testability**: HTTP endpoints testable via curl, Postman, Blazor UI, or automated tests
+7. **Constitution Compliance**:
+   - **Principle VIII**: Single Program.cs file, 89-133 lines, no abstractions
+   - **Principle II**: C# achieves same capabilities as Python (agent creation, Azure AI Foundry integration)
+   - **Principle IV**: Blazor UI provides equivalent interactive testing to Python DevUI
+   - **Principle V**: OpenTelemetry built-in via Aspire ServiceDefaults
+
+**Implementation Details**:
+- **HelloAgent**: 89 lines, basic agent with dependency injection
+- **AzureFoundryAgent**: 133 lines, comprehensive error handling (auth failures, model not found, rate limiting)
+- **Build Status**: ✅ Succeeded (verified 2025-10-08)
+- **Aspire Dashboard**: ✅ Running at https://localhost:17189
+
+**Sample Code Structure**:
+```csharp
+// Program.cs - Single file, top-to-bottom readable
+using Azure.AI.Agents.Persistent;
+using Azure.Identity;
+using Microsoft.Agents.AI;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults(); // Aspire integration
+
+// Register PersistentAgentsClient as singleton
+builder.Services.AddSingleton<PersistentAgentsClient>(sp => { /* config */ });
+
+// Register AIAgent as singleton (created once at startup)
+builder.Services.AddSingleton<AIAgent>(sp => { /* creation logic */ });
+
+var app = builder.Build();
+app.MapDefaultEndpoints(); // /health, /alive
+
+// POST /chat endpoint - agent injected from DI
+app.MapPost("/chat", async (ChatRequest request, AIAgent agent) =>
+{
+    var response = await agent.RunAsync(request.Message);
+    return Results.Ok(new ChatResponse { Response = response.Text });
+});
+
+app.Run();
+
+record ChatRequest(string Message);
+record ChatResponse { public string Response { get; init; } = string.Empty; }
+```
+
+**API Usage Examples**:
+```powershell
+# Test HelloAgent endpoint
+curl -X POST http://localhost:PORT/chat -H "Content-Type: application/json" -d '{"message":"Hello"}'
+
+# Check health status
+curl http://localhost:PORT/health
+
+# Run full stack
+cd csharp/AgentFramework
+aspire run
+```
+
+**Impact on Tasks**:
+- T016: Marked complete with Web API implementation (not console app)
+- T017: Marked complete with Web API implementation (not console app)
+- T029-T033: NEW tasks added for documentation and Blazor integration
+
+**References**:
+- [.NET Aspire 9.5 Documentation](https://learn.microsoft.com/en-us/dotnet/aspire/)
+- [ASP.NET Core Minimal APIs](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis)
+- [.NET User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets)
+- [Agent Framework C# Samples](https://learn.microsoft.com/en-us/agent-framework/user-guide/agents/agent-types/azure-ai-foundry-agent?pivots=programming-language-csharp)
+
+---### 4. OpenTelemetry Observability Integration
 
 **Finding**: Agent Framework has built-in OpenTelemetry support with two setup methods:
 - **Method A**: Call `setup_observability()` from `agent_framework.observability`
