@@ -18,7 +18,7 @@ This document defines the key entities and their relationships for DevUI testing
 
 | Property | Type | Required | Default | Validation | Description |
 |----------|------|----------|---------|------------|-------------|
-| `name` | `string` | Yes | - | Non-empty | Human-readable agent identifier (e.g., "HelloAgent", "AzureFoundryAgent") |
+| `name` | `string` | Yes | - | Non-empty | Human-readable agent identifier (e.g., "AzureOpenAIChatCompletionAgent", "AzureFoundryAgent") |
 | `instructions` | `string` | Yes | - | Non-empty | System prompt defining agent's role and behavior |
 | `project_endpoint` | `string` | Yes | - | HTTPS URL | Azure AI Foundry project endpoint (format: `https://<project>.services.ai.azure.com/api/projects/<project-id>`) |
 | `model_deployment_name` | `string` | Yes | - | Non-empty | Model identifier in Azure AI Foundry (e.g., "gpt-5", "gpt-4o-mini") |
@@ -60,7 +60,7 @@ async with AzureCliCredential() as credential:
         async_credential=credential
     ).create_agent(
         instructions="You are a helpful assistant that explains concepts clearly.",
-        name="HelloAgent"
+        name="AzureOpenAIChatCompletionAgent"
     )
 ```
 
@@ -186,7 +186,7 @@ devui ./agents --port 8080 --tracing framework
 {
   "event_type": "chat",
   "timestamp": "2025-10-07T14:32:15.123Z",
-  "agent_name": "HelloAgent",
+  "agent_name": "AzureOpenAIChatCompletionAgent",
   "model_name": "gpt-5",
   "prompt_tokens": 15,
   "completion_tokens": 42,

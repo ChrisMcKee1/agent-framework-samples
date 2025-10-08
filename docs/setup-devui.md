@@ -125,7 +125,7 @@ Once DevUI launches, you'll see:
 
 ### Sending Messages
 
-1. Select an agent from the sidebar (e.g., "HelloAgent")
+1. Select an agent from the sidebar (e.g., "AzureOpenAIChatCompletionAgent")
 2. Type a message in the input box: "Hello, how are you?"
 3. Press Enter or click Send
 4. Response appears within 5 seconds
@@ -135,7 +135,7 @@ Once DevUI launches, you'll see:
 Telemetry events appear in the terminal where you launched DevUI:
 
 ```
-INFO:     Agent: HelloAgent
+INFO:     Agent: AzureOpenAIChatCompletionAgent
 INFO:     Event: chat
 INFO:     Model: gpt-5
 INFO:     Tokens: prompt=10, completion=25, total=35
@@ -294,7 +294,7 @@ az account get-access-token --resource https://management.azure.com/
 
 After successfully installing and running DevUI:
 
-1. **Create Your First Agent**: Follow [Hello Agent Tutorial](../agents/hello_agent/README.md)
+1. **Create Your First Agent**: Follow [Azure Open AI Chat Completion Agent Tutorial](../agents/hello_agent/README.md)
 2. **Configure Azure AI Foundry**: See [Azure AI Foundry Configuration Guide](./azure-ai-foundry.md)
 3. **Understand Telemetry**: Read [Telemetry Guide](./telemetry-guide.md)
 4. **Explore Samples**: Browse `agents/` directory for learning samples

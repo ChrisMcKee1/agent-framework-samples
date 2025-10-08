@@ -63,7 +63,7 @@ cd agents\hello_agent
 Create `__init__.py` in `agents\hello_agent\` with this content:
 
 ```python
-"""Hello Agent - Basic Azure AI Foundry agent with DevUI testing"""
+"""Azure Open AI Chat Completion Agent - Basic Azure AI Foundry agent with DevUI testing"""
 import asyncio
 from agent_framework.azure import AzureAIAgentClient
 from azure.identity.aio import AzureCliCredential
@@ -80,7 +80,7 @@ async def main():
             async_credential=credential
         ).create_agent(
             instructions="You are a helpful assistant that explains concepts clearly.",
-            name="HelloAgent"
+            name="AzureOpenAIChatCompletionAgent"
         )
         
         # Step 3: Launch DevUI testing interface at http://localhost:8080
@@ -134,7 +134,7 @@ Look at the terminal where you ran `python __init__.py`. You should see telemetr
 ```
 {
   "event_type": "chat",
-  "agent_name": "HelloAgent",
+  "agent_name": "AzureOpenAIChatCompletionAgent",
   "model_name": "gpt-5",
   "prompt_tokens": 15,
   "completion_tokens": 42,

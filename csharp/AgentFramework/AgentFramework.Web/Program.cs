@@ -22,11 +22,11 @@ builder.Services.AddMudServices();
 // Add Blazored LocalStorage for theme persistence
 builder.Services.AddBlazoredLocalStorage();
 
-// Configure HttpClient for HelloAgent with Aspire service discovery and Polly retry
+// Configure HttpClient for AzureOpenAIChatCompletionAgent with Aspire service discovery and Polly retry
 // Extended timeout (60s) to allow for agent initialization and LLM cold start on first request
-builder.Services.AddHttpClient("HelloAgent", client =>
+builder.Services.AddHttpClient("AzureOpenAIChatCompletionAgent", client =>
 {
-    client.BaseAddress = new("https+http://helloagent");
+    client.BaseAddress = new("https+http://AzureOpenAIChatCompletionAgent");
     client.Timeout = TimeSpan.FromSeconds(60);
 })
 .AddPolicyHandler(GetRetryPolicy());

@@ -105,7 +105,7 @@ async with AzureCliCredential() as credential:
 **Finding**: C# agent samples implemented as ASP.NET Core Web APIs orchestrated by .NET Aspire 9.5:
 
 **Architecture Components**:
-1. **Agent Web APIs**: Each agent (HelloAgent, AzureFoundryAgent) is a separate Web API service
+1. **Agent Web APIs**: Each agent (AzureOpenAIChatCompletionAgent, AzureFoundryAgent) is a separate Web API service
    - Minimal API pattern with `/chat` endpoint
    - Health checks at `/health` and `/alive` for Aspire integration
    - OpenAPI specification at `/openapi` (development only)
@@ -128,13 +128,13 @@ async with AzureCliCredential() as credential:
    - Configuration validation at startup with clear error messages
    - Example commands:
      ```powershell
-     dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.HelloAgent
-     dotnet user-secrets set "AzureAIFoundry:ModelDeploymentName" "gpt-4o-mini" --project AgentFramework.HelloAgent
+     dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.AzureOpenAIChatCompletionAgent
+     dotnet user-secrets set "AzureAIFoundry:ModelDeploymentName" "gpt-4o-mini" --project AgentFramework.AzureOpenAIChatCompletionAgent
      ```
 
 5. **Blazor Frontend** (AgentFramework.Web):
    - Consumes agent APIs via HttpClient
-   - Agent selection UI (dropdown for HelloAgent, AzureFoundryAgent)
+   - Agent selection UI (dropdown for AzureOpenAIChatCompletionAgent, AzureFoundryAgent)
    - Chat interface with message input/response display
    - Error handling for HTTP errors (404, 429, 500, 504)
    - Telemetry display (response time, agent name, model used)
@@ -155,7 +155,7 @@ async with AzureCliCredential() as credential:
    - **Principle V**: OpenTelemetry built-in via Aspire ServiceDefaults
 
 **Implementation Details**:
-- **HelloAgent**: 89 lines, basic agent with dependency injection
+- **AzureOpenAIChatCompletionAgent**: 89 lines, basic agent with dependency injection
 - **AzureFoundryAgent**: 133 lines, comprehensive error handling (auth failures, model not found, rate limiting)
 - **Build Status**: ✅ Succeeded (verified 2025-10-08)
 - **Aspire Dashboard**: ✅ Running at https://localhost:17189
@@ -194,7 +194,7 @@ record ChatResponse { public string Response { get; init; } = string.Empty; }
 
 **API Usage Examples**:
 ```powershell
-# Test HelloAgent endpoint
+# Test AzureOpenAIChatCompletionAgent endpoint
 curl -X POST http://localhost:PORT/chat -H "Content-Type: application/json" -d '{"message":"Hello"}'
 
 # Check health status

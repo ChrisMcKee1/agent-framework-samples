@@ -1,18 +1,21 @@
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.5.2.0
+VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "csharp", "csharp", "{B41BF331-FCCB-2ADF-CDB6-767964B34647}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgentFramework.AppHost", "csharp\AgentFramework.AppHost\AgentFramework.AppHost.csproj", "{7678CD74-3E17-82C8-11DA-E061B554BF23}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AgentFramework", "AgentFramework", "{D160E7EE-26EE-BF88-6CCA-05872D4C0DBB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgentFramework.ServiceDefaults", "csharp\AgentFramework.ServiceDefaults\AgentFramework.ServiceDefaults.csproj", "{DE6E4179-2B56-1E1A-B568-E489F49E6E33}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.AppHost", "csharp\AgentFramework\AgentFramework.AppHost\AgentFramework.AppHost.csproj", "{0299437D-55C4-408E-A7AE-06472257984D}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "agents", "agents", "{0A42D28B-4F8A-EFF7-FA78-701BE1A8D9D5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.ServiceDefaults", "csharp\AgentFramework\AgentFramework.ServiceDefaults\AgentFramework.ServiceDefaults.csproj", "{6B113133-3E75-4E17-82F1-2CCB26A91468}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureFoundryAgent", "csharp\agents\AzureFoundryAgent\AzureFoundryAgent.csproj", "{059984E6-A697-E8BF-0B49-F24F37EC46EE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.Web", "csharp\AgentFramework\AgentFramework.Web\AgentFramework.Web.csproj", "{B693E40F-E7E3-41C8-9151-166A109396D2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloAgent", "csharp\agents\HelloAgent\HelloAgent.csproj", "{A778352A-3889-2686-748F-90A2CA9B776D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.AzureOpenAIChatCompletion", "csharp\AgentFramework\AgentFramework.AzureOpenAIChatCompletionAgent\AgentFramework.AzureOpenAIChatCompletion.csproj", "{8DCA25EC-9ADD-4E1A-AB21-F3D68B9E779E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.AzureFoundryAgent", "csharp\AgentFramework\AgentFramework.AzureFoundryAgent\AgentFramework.AzureFoundryAgent.csproj", "{9455B50A-7B32-4BAE-89E0-DD4D0853C859}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,34 +23,39 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{7678CD74-3E17-82C8-11DA-E061B554BF23}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7678CD74-3E17-82C8-11DA-E061B554BF23}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7678CD74-3E17-82C8-11DA-E061B554BF23}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7678CD74-3E17-82C8-11DA-E061B554BF23}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DE6E4179-2B56-1E1A-B568-E489F49E6E33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DE6E4179-2B56-1E1A-B568-E489F49E6E33}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DE6E4179-2B56-1E1A-B568-E489F49E6E33}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DE6E4179-2B56-1E1A-B568-E489F49E6E33}.Release|Any CPU.Build.0 = Release|Any CPU
-		{059984E6-A697-E8BF-0B49-F24F37EC46EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{059984E6-A697-E8BF-0B49-F24F37EC46EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{059984E6-A697-E8BF-0B49-F24F37EC46EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{059984E6-A697-E8BF-0B49-F24F37EC46EE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A778352A-3889-2686-748F-90A2CA9B776D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A778352A-3889-2686-748F-90A2CA9B776D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A778352A-3889-2686-748F-90A2CA9B776D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A778352A-3889-2686-748F-90A2CA9B776D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0299437D-55C4-408E-A7AE-06472257984D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0299437D-55C4-408E-A7AE-06472257984D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0299437D-55C4-408E-A7AE-06472257984D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0299437D-55C4-408E-A7AE-06472257984D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B113133-3E75-4E17-82F1-2CCB26A91468}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B113133-3E75-4E17-82F1-2CCB26A91468}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B113133-3E75-4E17-82F1-2CCB26A91468}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B113133-3E75-4E17-82F1-2CCB26A91468}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B693E40F-E7E3-41C8-9151-166A109396D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B693E40F-E7E3-41C8-9151-166A109396D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B693E40F-E7E3-41C8-9151-166A109396D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B693E40F-E7E3-41C8-9151-166A109396D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8DCA25EC-9ADD-4E1A-AB21-F3D68B9E779E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8DCA25EC-9ADD-4E1A-AB21-F3D68B9E779E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8DCA25EC-9ADD-4E1A-AB21-F3D68B9E779E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8DCA25EC-9ADD-4E1A-AB21-F3D68B9E779E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9455B50A-7B32-4BAE-89E0-DD4D0853C859}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9455B50A-7B32-4BAE-89E0-DD4D0853C859}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9455B50A-7B32-4BAE-89E0-DD4D0853C859}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9455B50A-7B32-4BAE-89E0-DD4D0853C859}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{7678CD74-3E17-82C8-11DA-E061B554BF23} = {B41BF331-FCCB-2ADF-CDB6-767964B34647}
-		{DE6E4179-2B56-1E1A-B568-E489F49E6E33} = {B41BF331-FCCB-2ADF-CDB6-767964B34647}
-		{0A42D28B-4F8A-EFF7-FA78-701BE1A8D9D5} = {B41BF331-FCCB-2ADF-CDB6-767964B34647}
-		{059984E6-A697-E8BF-0B49-F24F37EC46EE} = {0A42D28B-4F8A-EFF7-FA78-701BE1A8D9D5}
-		{A778352A-3889-2686-748F-90A2CA9B776D} = {0A42D28B-4F8A-EFF7-FA78-701BE1A8D9D5}
+		{D160E7EE-26EE-BF88-6CCA-05872D4C0DBB} = {B41BF331-FCCB-2ADF-CDB6-767964B34647}
+		{0299437D-55C4-408E-A7AE-06472257984D} = {D160E7EE-26EE-BF88-6CCA-05872D4C0DBB}
+		{6B113133-3E75-4E17-82F1-2CCB26A91468} = {D160E7EE-26EE-BF88-6CCA-05872D4C0DBB}
+		{B693E40F-E7E3-41C8-9151-166A109396D2} = {D160E7EE-26EE-BF88-6CCA-05872D4C0DBB}
+		{8DCA25EC-9ADD-4E1A-AB21-F3D68B9E779E} = {D160E7EE-26EE-BF88-6CCA-05872D4C0DBB}
+		{9455B50A-7B32-4BAE-89E0-DD4D0853C859} = {D160E7EE-26EE-BF88-6CCA-05872D4C0DBB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {AAB448AC-1F85-45E7-BB8E-3DBFC5BC8BE3}
+		SolutionGuid = {6E27B9F5-283C-4961-AF42-CC9A3E4ACE81}
 	EndGlobalSection
 EndGlobal

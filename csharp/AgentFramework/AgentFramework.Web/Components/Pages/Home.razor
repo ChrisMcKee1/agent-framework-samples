@@ -13,10 +13,10 @@
                 <MudStack Row="true" Spacing="3" AlignItems="AlignItems.Center">
                     <MudSelect T="string" @bind-Value="_selectedAgent" Label="Select Agent" Variant="Variant.Outlined" 
                                Dense="true" AnchorOrigin="Origin.BottomCenter" aria-label="Select AI agent">
-                        <MudSelectItem Value="@("HelloAgent")">
+                        <MudSelectItem Value="@("AzureOpenAIChatCompletionAgent")">
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                                 <MudIcon Icon="@Icons.Material.Filled.SmartToy" Size="Size.Small" />
-                                <MudText>HelloAgent (gpt-5)</MudText>
+                                <MudText>AzureOpenAIChatCompletionAgent (gpt-5)</MudText>
                             </MudStack>
                         </MudSelectItem>
                         <MudSelectItem Value="@("AzureFoundryAgent")">
@@ -182,7 +182,7 @@
 @code {
     private record ChatMessage(string Role, string Content, DateTime Timestamp);
     
-    private string _selectedAgentValue = "HelloAgent";
+    private string _selectedAgentValue = "AzureOpenAIChatCompletionAgent";
     private string _selectedAgent
     {
         get => _selectedAgentValue;
@@ -197,7 +197,7 @@
                 _responseTime = null;
                 _errorMessage = null;
                 // Update model name chip
-                _modelName = value == "HelloAgent" ? "gpt-5" : "gpt-4.1";
+                _modelName = value == "AzureOpenAIChatCompletionAgent" ? "gpt-5" : "gpt-4.1";
             }
         }
     }
@@ -289,7 +289,7 @@
                 _responseTime = DateTime.Now - startTime;
                 
                 // Update model name based on selected agent
-                _modelName = _selectedAgent == "HelloAgent" ? "gpt-5" : "gpt-4.1";
+                _modelName = _selectedAgent == "AzureOpenAIChatCompletionAgent" ? "gpt-5" : "gpt-4.1";
                 
                 await ScrollToBottom();
                 

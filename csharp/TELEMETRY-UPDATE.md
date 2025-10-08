@@ -21,14 +21,14 @@ Updated `ServiceDefaults/Extensions.cs` to align with:
 
 ```csharp
 // BEFORE (WRONG):
-.AddSource("HelloAgent")
+.AddSource("AzureOpenAIChatCompletionAgent")
 .AddSource("AzureFoundryAgent")
 
 // AFTER (CORRECT):
 .AddSource("Microsoft.Extensions.AI")  // ← Captures ALL IChatClient telemetry
 ```
 
-**Critical Finding**: Agent names like "HelloAgent" are NOT activity source names. The Agent Framework uses `Microsoft.Extensions.AI` as the activity source for all IChatClient-based telemetry.
+**Critical Finding**: Agent names like "AzureOpenAIChatCompletionAgent" are NOT activity source names. The Agent Framework uses `Microsoft.Extensions.AI` as the activity source for all IChatClient-based telemetry.
 
 ### 2. **Azure AI SDK Activity Sources Added** ✅
 
@@ -98,7 +98,7 @@ The Microsoft Agent Framework follows this telemetry flow:
 2. **Automatic Telemetry Wrapping**:
    - `.AsIChatClient()` wraps the Azure SDK client with `OpenTelemetryChatClient`
    - This delegating client emits telemetry using the **"Microsoft.Extensions.AI"** activity source
-   - NOT custom agent names like "HelloAgent" or "AzureFoundryAgent"
+   - NOT custom agent names like "AzureOpenAIChatCompletionAgent" or "AzureFoundryAgent"
 
 3. **GenAI Semantic Conventions**:
    - Follows [OpenTelemetry Semantic Conventions for GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
@@ -143,7 +143,7 @@ This enables:
 After these changes, you should see:
 
 ### 1. **In Aspire Dashboard Traces Tab**:
-   - ✨ Sparkle icon next to `HelloAgent` chat requests
+   - ✨ Sparkle icon next to `AzureOpenAIChatCompletionAgent` chat requests
    - Trace spans with GenAI semantic attributes
    - Prompts and responses visible when clicking sparkle
 
@@ -175,7 +175,7 @@ After these changes, you should see:
 - [ ] Clean build: `dotnet build AgentFramework.sln`
 - [ ] Run Aspire: `dotnet run --project AgentFramework.AppHost`
 - [ ] Open Aspire Dashboard (https://localhost:17189)
-- [ ] Send chat request to HelloAgent via Web UI
+- [ ] Send chat request to AzureOpenAIChatCompletionAgent via Web UI
 - [ ] Check **Traces** tab for sparkle (✨) icon
 - [ ] Click sparkle to verify prompts/responses visible
 - [ ] Check **Metrics** tab for `Microsoft.Extensions.AI` meters
@@ -204,12 +204,12 @@ After these changes, you should see:
 
 ## Migration Notes
 
-If you have existing agents using custom activity sources (e.g., `"HelloAgent"`), **remove them**. The Agent Framework automatically uses `Microsoft.Extensions.AI` for all IChatClient-based telemetry.
+If you have existing agents using custom activity sources (e.g., `"AzureOpenAIChatCompletionAgent"`), **remove them**. The Agent Framework automatically uses `Microsoft.Extensions.AI` for all IChatClient-based telemetry.
 
 **Before**:
 ```csharp
 var agent = chatClient.AsBuilder()
-    .UseOpenTelemetry(sourceName: "HelloAgent")  // ❌ WRONG
+    .UseOpenTelemetry(sourceName: "AzureOpenAIChatCompletionAgent")  // ❌ WRONG
     .Build()
     .CreateAIAgent(...);
 ```

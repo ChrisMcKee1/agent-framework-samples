@@ -9,9 +9,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.ServiceDefau
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.Web", "AgentFramework.Web\AgentFramework.Web.csproj", "{75E1041F-B3F8-4A97-9CD2-535DBB36CD51}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgentFramework.HelloAgent", "AgentFramework.HelloAgent\AgentFramework.HelloAgent.csproj", "{C973D83B-1868-401B-A60B-ECE0CCDD26E1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.AzureOpenAIChatCompletion", "AgentFramework.AzureOpenAIChatCompletionAgent\AgentFramework.AzureOpenAIChatCompletion.csproj", "{C973D83B-1868-401B-A60B-ECE0CCDD26E1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgentFramework.AzureFoundryAgent", "AgentFramework.AzureFoundryAgent\AgentFramework.AzureFoundryAgent.csproj", "{43D54B1C-C67D-4031-8838-8D190F97C12C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgentFramework.AzureFoundryAgent", "AgentFramework.AzureFoundryAgent\AgentFramework.AzureFoundryAgent.csproj", "{43D54B1C-C67D-4031-8838-8D190F97C12C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

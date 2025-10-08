@@ -171,7 +171,7 @@ dotnet format                       # Auto-format
 
 **Run agent**:
 ```powershell
-dotnet run --project agents/HelloAgent/HelloAgent.csproj
+dotnet run --project agents/AzureOpenAIChatCompletionAgent/AzureOpenAIChatCompletionAgent.csproj
 ```
 
 ### Debug in VS Code
@@ -353,7 +353,7 @@ Create a standalone runner file for quick testing:
 from agent_framework.devui import serve
 from agents.hello_agent import agent
 
-print("🚀 Starting HelloAgent with DevUI...")
+print("🚀 Starting AzureOpenAIChatCompletionAgent with DevUI...")
 serve(entities=[agent], auto_open=True)  # Opens http://localhost:8080
 ```
 
@@ -373,7 +373,7 @@ agents/
 
 **Implementation File (`agent.py`)**:
 ```python
-"""Hello Agent - Basic DevUI testing"""
+"""Azure Open AI Chat Completion Agent - Basic DevUI testing"""
 from agent_framework.azure import AzureAIAgentClient
 from azure.identity.aio import AzureCliCredential
 
@@ -387,7 +387,7 @@ agent = AzureAIAgentClient(
     async_credential=credential  # Note: async_credential parameter
 ).create_agent(
     instructions="You are a helpful assistant.",
-    name="HelloAgent"
+    name="AzureOpenAIChatCompletionAgent"
 )
 ```
 

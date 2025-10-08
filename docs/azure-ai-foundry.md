@@ -352,7 +352,7 @@ AZURE_AI_FOUNDRY_MODEL_DEPLOYMENT_NAME=gpt-5
 
 After configuring Azure AI Foundry:
 
-1. **Run Your First Agent**: See [Hello Agent Tutorial](../agents/hello_agent/README.md)
+1. **Run Your First Agent**: See [Azure Open AI Chat Completion Agent Tutorial](../agents/hello_agent/README.md)
 2. **Understand Telemetry**: Read [Telemetry Guide](./telemetry-guide.md)
 3. **Explore Azure AI Foundry Features**: Test different model deployments
 

@@ -158,7 +158,7 @@ agents/
 # C# Agents (dual-language parity)
 csharp/
 └── agents/
-    ├── HelloAgent/
+    ├── AzureOpenAIChatCompletionAgent/
     │   ├── Program.cs       # Minimal console app, Aspire-hostable
     │   └── README.md        # C#-specific guidance
     └── AzureFoundryAgent/
@@ -246,7 +246,7 @@ tests/
 - [ ] Implement hello_agent sample (agents/hello_agent/__init__.py)
 - [ ] Implement azure_foundry_agent sample
 - [ ] Create documentation files (docs/setup-devui.md, docs/azure-ai-foundry.md, docs/telemetry-guide.md)
-- [ ] Implement C# parity samples (csharp/agents/HelloAgent/, csharp/agents/AzureFoundryAgent/)
+- [ ] Implement C# parity samples (csharp/agents/AzureOpenAIChatCompletionAgent/, csharp/agents/AzureFoundryAgent/)
 - [ ] Validate in DevUI (interactive testing with telemetry viewing)
 
 ---

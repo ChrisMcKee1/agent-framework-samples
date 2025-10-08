@@ -1,0 +1,6 @@
+@AgentFramework.AzureOpenAIChatCompletionAgent_HostAddress = http://localhost:5168
+
+GET {{AgentFramework.AzureOpenAIChatCompletionAgent_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

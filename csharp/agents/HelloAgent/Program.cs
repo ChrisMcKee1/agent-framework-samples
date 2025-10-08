@@ -1,4 +1,4 @@
-﻿// Hello Agent - Basic agent testing with Azure AI Foundry
+﻿// Azure Open AI Chat Completion Agent - Basic agent testing with Azure AI Foundry
 //
 // Learning Objective: Understand basic agent creation and Azure AI Foundry integration
 //
@@ -50,28 +50,28 @@ var persistentAgentsClient = new PersistentAgentsClient(projectEndpoint, credent
 // Step 4: Create agent with configuration from environment
 // Azure AI Foundry uses persistent agents (stored in service)
 Console.ForegroundColor = ConsoleColor.Cyan;
-Console.WriteLine("🚀 Creating HelloAgent with Azure AI Foundry...");
+Console.WriteLine("🚀 Creating AzureOpenAIChatCompletionAgent with Azure AI Foundry...");
 Console.ResetColor();
 
 // Enable OpenTelemetry telemetry using builder pattern:
 // CreateAIAgentAsync() → AsBuilder() → UseOpenTelemetry() → Build()
 var agent = (await persistentAgentsClient.CreateAIAgentAsync(
     model: modelDeploymentName,
-    name: "HelloAgent",
+    name: "AzureOpenAIChatCompletionAgent",
     instructions: "You are a helpful assistant that explains concepts clearly."
 ))
     .AsBuilder()
-    .UseOpenTelemetry(sourceName: "HelloAgent")
+    .UseOpenTelemetry(sourceName: "AzureOpenAIChatCompletionAgent")
     .Build();
 
 Console.ForegroundColor = ConsoleColor.Green;
-Console.WriteLine("✅ HelloAgent created successfully!");
+Console.WriteLine("✅ AzureOpenAIChatCompletionAgent created successfully!");
 Console.WriteLine($"   Model: {modelDeploymentName}");
 Console.WriteLine($"   Endpoint: {projectEndpoint}");
 Console.ResetColor();
 
 // Step 5: Interactive console testing
-Console.WriteLine("\n💬 Chat with HelloAgent (type 'quit' to exit):");
+Console.WriteLine("\n💬 Chat with AzureOpenAIChatCompletionAgent (type 'quit' to exit):");
 Console.WriteLine("──────────────────────────────────────────────────");
 
 while (true)

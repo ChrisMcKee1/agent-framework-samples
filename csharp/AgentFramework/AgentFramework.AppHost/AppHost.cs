@@ -4,14 +4,14 @@ var builder = DistributedApplication.CreateBuilder(args);
 // These parameters are automatically injected as environment variables into dependent projects
 
 // Azure AI Foundry Project configuration (single endpoint for all agents)
-// Both HelloAgent and AzureFoundryAgent use the same project endpoint with different models
+// Both AzureOpenAIChatCompletionAgent and AzureFoundryAgent use the same project endpoint with different models
 var azureFoundryEndpoint = builder.AddParameter("azure-foundry-endpoint");
 var azureChatModel = builder.AddParameter("azure-chat-model");
 var azureFoundryModel = builder.AddParameter("azure-foundry-model");
 
 // Add agent services with health checks and configuration injection
-// HelloAgent: Uses ChatCompletion pattern with azure-chat-model (e.g., gpt-5)
-var helloAgent = builder.AddProject<Projects.AgentFramework_HelloAgent>("helloagent")
+// AzureOpenAIChatCompletionAgent: Uses ChatCompletion pattern with azure-chat-model (e.g., gpt-5)
+var AzureOpenAIChatCompletionAgent = builder.AddProject<Projects.AgentFramework_AzureOpenAIChatCompletion>("AzureOpenAIChatCompletionAgent")
     .WithHttpHealthCheck("/health")
     .WithEnvironment("AzureAIFoundry__ProjectEndpoint", azureFoundryEndpoint)
     .WithEnvironment("AzureAIFoundry__ModelDeploymentName", azureChatModel)
@@ -30,9 +30,9 @@ var azureFoundryAgent = builder.AddProject<Projects.AgentFramework_AzureFoundryA
 builder.AddProject<Projects.AgentFramework_Web>("webfrontend")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
-    .WithReference(helloAgent)
+    .WithReference(AzureOpenAIChatCompletionAgent)
     .WithReference(azureFoundryAgent)
-    .WaitFor(helloAgent)
+    .WaitFor(AzureOpenAIChatCompletionAgent)
     .WaitFor(azureFoundryAgent);
 
 builder.Build().Run();

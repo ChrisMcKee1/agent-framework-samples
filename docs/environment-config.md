@@ -68,7 +68,7 @@ DevUI loads environment variables in this order (later values override earlier):
 
 ## Example Configuration
 
-### Minimal (Hello Agent)
+### Minimal (Azure Open AI Chat Completion Agent)
 ```env
 AZURE_AI_FOUNDRY_PROJECT_ENDPOINT=https://agents-foundry.services.ai.azure.com/api/projects/agents-project
 AZURE_AI_FOUNDRY_MODEL_DEPLOYMENT_NAME=gpt-5

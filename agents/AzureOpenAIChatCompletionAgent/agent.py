@@ -1,4 +1,4 @@
-"""Hello Agent - Basic DevUI testing with minimal configuration
+"""Azure Open AI Chat Completion Agent - Basic DevUI testing with minimal configuration
 
 Learning Objective: Understand basic agent creation and DevUI testing workflow
 
@@ -46,5 +46,5 @@ agent = AzureAIAgentClient(
     async_credential=credential  # Note: async_credential parameter
 ).create_agent(
     instructions="You are a helpful assistant that explains concepts clearly.",
-    name="HelloAgent"
+    name="AzureOpenAIChatCompletionAgent"
 )

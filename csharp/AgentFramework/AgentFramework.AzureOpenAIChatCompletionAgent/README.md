@@ -1,4 +1,4 @@
-# HelloAgent - Basic Azure AI Foundry Agent
+# AzureOpenAIChatCompletionAgent - Basic Azure AI Foundry Agent
 
 **Learning Objective**: Understand basic agent creation with Azure AI Foundry integration in an Aspire-orchestrated Web API
 
@@ -23,7 +23,7 @@ This project uses **.NET user secrets** to store sensitive configuration securel
 
 ### Step 1: Set Your Azure AI Foundry Credentials
 
-Run these commands in the `AgentFramework.HelloAgent` directory:
+Run these commands in the `AgentFramework.AzureOpenAIChatCompletionAgent` directory:
 
 ```powershell
 # Set your Azure AI Foundry project endpoint
@@ -68,14 +68,14 @@ aspire run
 
 This will:
 1. Launch the Aspire dashboard at `https://localhost:17178`
-2. Start all orchestrated services (HelloAgent, AzureFoundryAgent, ApiService, WebFrontend)
+2. Start all orchestrated services (AzureOpenAIChatCompletionAgent, AzureFoundryAgent, ApiService, WebFrontend)
 3. Display health checks and telemetry
 4. Show logs from all services
 
 ### Option 2: Standalone (Debug)
 
 ```powershell
-cd AgentFramework.HelloAgent
+cd AgentFramework.AzureOpenAIChatCompletionAgent
 dotnet run
 ```
 

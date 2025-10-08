@@ -4,6 +4,7 @@ using Azure.Identity;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using OpenAI;
+using OpenAI.Chat;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,15 +40,12 @@ builder.Services.AddSingleton<AIAgent>(sp =>
     // This enables proper telemetry via Microsoft.Extensions.AI abstractions
     var projectClient = new AIProjectClient(new Uri(projectEndpoint), new DefaultAzureCredential());
     var azureOpenAIClient = (AzureOpenAIClient)projectClient.GetOpenAIClient(connectionName: null, apiVersion: null);
-    var chatClient = azureOpenAIClient.GetChatClient(modelDeploymentName);
-    
-    // Convert to IChatClient for telemetry support, then create ChatClientAgent
-    IChatClient iChatClient = chatClient.AsIChatClient();
+    var chatClient = azureOpenAIClient.GetChatClient(modelDeploymentName).AsIChatClient();
     
     return new ChatClientAgent(
-        iChatClient,
+        chatClient,
         instructions: "You are a helpful assistant that explains concepts clearly.",
-        name: "HelloAgent");
+        name: "AzureOpenAIChatCompletionAgent");
 });
 
 var app = builder.Build();

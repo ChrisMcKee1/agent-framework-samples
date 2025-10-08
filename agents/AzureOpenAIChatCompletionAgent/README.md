@@ -1,4 +1,4 @@
-# Hello Agent
+# Azure Open AI Chat Completion Agent
 
 **Learning Objective**: Understand basic agent creation and DevUI testing workflow
 
@@ -60,13 +60,13 @@ DevUI will automatically open in your browser at http://localhost:8080
 ## Expected Behavior
 
 1. **Console Output**:
-   - "🚀 Starting HelloAgent with DevUI..."
+   - "🚀 Starting AzureOpenAIChatCompletionAgent with DevUI..."
    - "📊 Watch console for telemetry events..."
    - DevUI server starts on port 8080
 
 2. **Browser**:
    - DevUI launches automatically
-   - Chat interface appears with "HelloAgent" in sidebar
+   - Chat interface appears with "AzureOpenAIChatCompletionAgent" in sidebar
    - Message input is enabled
 
 3. **Interaction**:
@@ -103,7 +103,7 @@ DevUI will automatically open in your browser at http://localhost:8080
        async_credential=credential
    ).create_agent(
        instructions="You are a helpful assistant that explains concepts clearly.",
-       name="HelloAgent"
+       name="AzureOpenAIChatCompletionAgent"
    )
    ```
    **Why**: Hardcoded configuration for learning clarity. Shows raw SDK pattern without abstractions.

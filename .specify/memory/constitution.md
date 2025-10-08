@@ -208,7 +208,7 @@ agents/
        async_credential=credential
    ).create_agent(
        instructions="You are a helpful assistant.",
-       name="HelloAgent"
+       name="AzureOpenAIChatCompletionAgent"
    )
    ```
 

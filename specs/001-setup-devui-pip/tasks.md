@@ -18,7 +18,7 @@
 
 | User Story | Priority | Phase | Tasks | Independent Test Criteria |
 |------------|----------|-------|-------|----------------------------|
-| US1: Basic DevUI Agent Testing | P1 | 3 | 5 tasks | Hello agent responds in DevUI with telemetry |
+| US1: Basic DevUI Agent Testing | P1 | 3 | 5 tasks | Azure Open AI Chat Completion Agent responds in DevUI with telemetry |
 | US2: Azure AI Foundry Integration | P1 | 4 | 4 tasks | Agent calls gpt-5 and returns completion |
 | US3: Configuration Documentation | P2 | 5 | 6 tasks | New learner completes setup in <15 minutes |
 | US4: Telemetry and Observability | P3 | 6 | 4 tasks | Console shows structured telemetry events |
@@ -61,7 +61,7 @@ mkdir agents\azure_foundry_agent
 ```powershell
 mkdir csharp
 mkdir csharp\agents
-mkdir csharp\agents\HelloAgent
+mkdir csharp\agents\AzureOpenAIChatCompletionAgent
 mkdir csharp\agents\AzureFoundryAgent
 ```
 
@@ -150,7 +150,7 @@ az account get-access-token --resource https://management.azure.com/
 
 **Goal**: Create hello_agent and validate end-to-end DevUI testing flow  
 **Duration**: 1-2 hours  
-**Independent Test**: Hello agent launches DevUI, responds to "Hello" message with telemetry visible
+**Independent Test**: Azure Open AI Chat Completion Agent launches DevUI, responds to "Hello" message with telemetry visible
 
 ### T007: [US1] Create hello_agent Python Implementation [X]
 **Story**: US1 (P1)  
@@ -159,7 +159,7 @@ az account get-access-token --resource https://management.azure.com/
 
 **Code** (based on quickstart.md):
 ```python
-"""Hello Agent - Basic DevUI testing with minimal configuration"""
+"""Azure Open AI Chat Completion Agent - Basic DevUI testing with minimal configuration"""
 import asyncio
 from agent_framework.azure import AzureAIAgentClient
 from azure.identity.aio import AzureCliCredential
@@ -176,7 +176,7 @@ async def main():
             async_credential=credential
         ).create_agent(
             instructions="You are a helpful assistant that explains concepts clearly.",
-            name="HelloAgent"
+            name="AzureOpenAIChatCompletionAgent"
         )
         
         # Step 3: Launch DevUI testing interface at http://localhost:8080
@@ -205,7 +205,7 @@ if __name__ == "__main__":
 
 **Content**:
 ```markdown
-# Hello Agent
+# Azure Open AI Chat Completion Agent
 
 **Learning Objective**: Understand basic agent creation and DevUI testing workflow
 
@@ -262,7 +262,7 @@ Opens browser to http://localhost:8080
 - AS1.2: DevUI launched at http://127.0.0.1:8080
 - AS1.3: Agent responded to messages within 5 seconds
 - AS1.4: Telemetry events visible in console (INFO logs, HTTP requests)
-- Entity discovered: `agent_in-memory_helloagent_71c7e74c`
+- Entity discovered: `agent_in-memory_AzureOpenAIChatCompletionAgent_71c7e74c`
 
 **Depends On**: T007  
 **Blocks**: None (User Story 1 complete)
@@ -282,7 +282,7 @@ Opens browser to http://localhost:8080
 - [X] Agent testable without external deployment (SC-006) - ✅ Runs locally with programmatic serve()
 
 **Independent Test**: ✅ PASSED - hello_agent successfully tested in DevUI:
-- Entity ID: `agent_in-memory_helloagent_71c7e74c`
+- Entity ID: `agent_in-memory_AzureOpenAIChatCompletionAgent_71c7e74c`
 - DevUI URL: http://localhost:8080
 - Two-file pattern validated: agent.py (32 lines) + __init__.py (3 lines)
 - Module-level agent creation working for DevUI discovery
@@ -478,7 +478,7 @@ python __init__.py
 
 ### T016: [US3] Create C# hello_agent Implementation [P] [X]
 **Story**: US3 (P2)  
-**File**: `csharp/AgentFramework/AgentFramework.HelloAgent/Program.cs`  
+**File**: `csharp/AgentFramework/AgentFramework.AzureOpenAIChatCompletionAgent/Program.cs`  
 **Action**: Implement C# equivalent of Python hello_agent (Principle II: Dual-Language Parity)
 
 **ARCHITECTURAL DECISION**: C# implementation uses **Aspire Web API** pattern instead of console application:
@@ -535,7 +535,7 @@ builder.Services.AddSingleton<AIAgent>(sp =>
     // Create agent at startup using CreateAIAgentAsync (combines creation + returns AIAgent)
     return client.CreateAIAgentAsync(
         model: modelDeploymentName,
-        name: "HelloAgent",
+        name: "AzureOpenAIChatCompletionAgent",
         instructions: "You are a helpful assistant that explains concepts clearly.").Result;
 });
 
@@ -574,8 +574,8 @@ record ChatResponse { public string Response { get; init; } = string.Empty; }
 **Run Instructions**:
 ```powershell
 # Configure user secrets
-dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.HelloAgent
-dotnet user-secrets set "AzureAIFoundry:ModelDeploymentName" "gpt-4o-mini" --project AgentFramework.HelloAgent
+dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.AzureOpenAIChatCompletionAgent
+dotnet user-secrets set "AzureAIFoundry:ModelDeploymentName" "gpt-4o-mini" --project AgentFramework.AzureOpenAIChatCompletionAgent
 
 # Run with Aspire
 aspire run
@@ -605,7 +605,7 @@ curl -X POST http://localhost:PORT/chat -H "Content-Type: application/json" -d '
 - **Comprehensive error handling** at startup (auth validation, model not found, network timeout)
 - **Runtime error handling** for rate limiting (429), timeouts (504)
 - **Clear error messages** with actionable solutions
-- **Same dependency injection pattern** as HelloAgent
+- **Same dependency injection pattern** as AzureOpenAIChatCompletionAgent
 
 **Code** (133 lines with error handling):
 ```csharp
@@ -872,7 +872,7 @@ setup_observability(enable_sensitive_data=True)  # Shows LLM prompts/responses i
 3. Verify console output shows:
    - Event type: "chat"
    - Timestamp (ISO 8601)
-   - Agent name: "HelloAgent"
+   - Agent name: "AzureOpenAIChatCompletionAgent"
    - Model name: "gpt-5"
    - Prompt tokens, completion tokens, total tokens (AS4.2)
    - Duration in milliseconds
@@ -966,7 +966,7 @@ This enables console telemetry output without modifying agent code.
 ### Quick Start (Python)
 1. [Install DevUI](docs/setup-devui.md)
 2. [Configure Azure AI Foundry](docs/azure-ai-foundry.md)
-3. Run your first agent: [Hello Agent](agents/hello_agent/)
+3. Run your first agent: [Azure Open AI Chat Completion Agent](agents/hello_agent/)
 
 ### Quick Start (C# Web APIs)
 1. [Install .NET Aspire CLI](docs/csharp-aspire-setup.md)
@@ -976,11 +976,11 @@ This enables console telemetry output without modifying agent code.
 ### Agent Samples
 
 #### Python (DevUI Interactive Testing)
-- **[Hello Agent](agents/hello_agent/)**: Basic DevUI testing workflow
+- **[Azure Open AI Chat Completion Agent](agents/hello_agent/)**: Basic DevUI testing workflow
 - **[Azure Foundry Agent](agents/azure_foundry_agent/)**: Azure AI Foundry gpt-5 integration
 
 #### C# (Aspire Web APIs + Blazor Frontend)
-- **[HelloAgent](csharp/AgentFramework/AgentFramework.HelloAgent/)**: RESTful agent API with `/chat` endpoint
+- **[AzureOpenAIChatCompletionAgent](csharp/AgentFramework/AgentFramework.AzureOpenAIChatCompletionAgent/)**: RESTful agent API with `/chat` endpoint
 - **[AzureFoundryAgent](csharp/AgentFramework/AgentFramework.AzureFoundryAgent/)**: Azure AI Foundry integration with comprehensive error handling
 - **[Blazor Frontend](csharp/AgentFramework/AgentFramework.Web/)**: Interactive UI consuming agent APIs
 
@@ -1013,7 +1013,7 @@ This enables console telemetry output without modifying agent code.
 
 2. **Architecture Overview**
    - Aspire AppHost orchestrates all services
-   - Each agent is a separate Web API service (HelloAgent, AzureFoundryAgent)
+   - Each agent is a separate Web API service (AzureOpenAIChatCompletionAgent, AzureFoundryAgent)
    - Blazor frontend (AgentFramework.Web) consumes agent APIs
    - ServiceDefaults provide health checks, OpenTelemetry, service discovery
 
@@ -1068,9 +1068,9 @@ This enables console telemetry output without modifying agent code.
 
 2. **Setting User Secrets**
    ```powershell
-   # For HelloAgent
-   dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.HelloAgent
-   dotnet user-secrets set "AzureAIFoundry:ModelDeploymentName" "gpt-4o-mini" --project AgentFramework.HelloAgent
+   # For AzureOpenAIChatCompletionAgent
+   dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.AzureOpenAIChatCompletionAgent
+   dotnet user-secrets set "AzureAIFoundry:ModelDeploymentName" "gpt-4o-mini" --project AgentFramework.AzureOpenAIChatCompletionAgent
    
    # For AzureFoundryAgent
    dotnet user-secrets set "AzureAIFoundry:ProjectEndpoint" "YOUR_ENDPOINT" --project AgentFramework.AzureFoundryAgent
@@ -1079,13 +1079,13 @@ This enables console telemetry output without modifying agent code.
 
 3. **Viewing User Secrets**
    ```powershell
-   dotnet user-secrets list --project AgentFramework.HelloAgent
+   dotnet user-secrets list --project AgentFramework.AzureOpenAIChatCompletionAgent
    ```
 
 4. **Removing User Secrets**
    ```powershell
-   dotnet user-secrets remove "AzureAIFoundry:ProjectEndpoint" --project AgentFramework.HelloAgent
-   dotnet user-secrets clear --project AgentFramework.HelloAgent
+   dotnet user-secrets remove "AzureAIFoundry:ProjectEndpoint" --project AgentFramework.AzureOpenAIChatCompletionAgent
+   dotnet user-secrets clear --project AgentFramework.AzureOpenAIChatCompletionAgent
    ```
 
 5. **Secret Storage Location**
@@ -1107,11 +1107,11 @@ This enables console telemetry output without modifying agent code.
 ### T031: [NEW] [X] Refactor Blazor Frontend to Consume Agent APIs
 **Story**: NEW - Blazor frontend integration  
 **File**: `csharp/AgentFramework/AgentFramework.Web/` (multiple files)  
-**Action**: Refactor existing Blazor frontend to call HelloAgent and AzureFoundryAgent APIs
+**Action**: Refactor existing Blazor frontend to call AzureOpenAIChatCompletionAgent and AzureFoundryAgent APIs
 
 **Requirements**:
 1. **Agent Selection UI**
-   - Dropdown to select agent (HelloAgent, AzureFoundryAgent)
+   - Dropdown to select agent (AzureOpenAIChatCompletionAgent, AzureFoundryAgent)
    - Dynamic endpoint URL based on selection
    - Service discovery via Aspire (if available)
 
@@ -1174,8 +1174,8 @@ This enables console telemetry output without modifying agent code.
 2. Run `aspire run` from `csharp/AgentFramework`
 3. Verify Aspire dashboard shows all services healthy (green)
 4. Open Blazor frontend (AgentFramework.Web)
-5. Test HelloAgent:
-   - Select "HelloAgent" from dropdown
+5. Test AzureOpenAIChatCompletionAgent:
+   - Select "AzureOpenAIChatCompletionAgent" from dropdown
    - Send message: "Hello, how are you?"
    - Verify response within 5 seconds
    - Check Aspire dashboard for telemetry events
@@ -1191,7 +1191,7 @@ This enables console telemetry output without modifying agent code.
 
 **Validation** (New Acceptance Criteria):
 - AC1: Blazor UI loads and shows agent selection
-- AC2: HelloAgent responds to messages via API
+- AC2: AzureOpenAIChatCompletionAgent responds to messages via API
 - AC3: AzureFoundryAgent responds with gpt-5 completions
 - AC4: Aspire dashboard shows all services healthy
 - AC5: Telemetry visible for all API calls
@@ -1205,12 +1205,12 @@ This enables console telemetry output without modifying agent code.
 ### T033: [NEW] Update C# README Files
 **Story**: Documentation polish  
 **Files**: 
-- `csharp/AgentFramework/AgentFramework.HelloAgent/README.md`
+- `csharp/AgentFramework/AgentFramework.AzureOpenAIChatCompletionAgent/README.md`
 - `csharp/AgentFramework/AgentFramework.AzureFoundryAgent/README.md`  
 **Action**: Update existing READMEs to reflect Web API architecture (already created, verify completeness)
 
 **Checklist**:
-- [X] HelloAgent README documents user secrets workflow (280 lines)
+- [X] AzureOpenAIChatCompletionAgent README documents user secrets workflow (280 lines)
 - [ ] AzureFoundryAgent README created (similar structure)
 - [ ] Both READMEs explain API endpoints (`/chat`, `/health`, `/alive`)
 - [ ] Both READMEs document error handling patterns

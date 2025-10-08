@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AgentFramework.Web\AgentFramework.Web.csproj" />
-    <ProjectReference Include="..\AgentFramework.HelloAgent\AgentFramework.HelloAgent.csproj" />
+    <ProjectReference Include="..\AgentFramework.AzureOpenAIChatCompletionAgent\AgentFramework.AzureOpenAIChatCompletion.csproj" />
     <ProjectReference Include="..\AgentFramework.AzureFoundryAgent\AgentFramework.AzureFoundryAgent.csproj" />
   </ItemGroup>
 
