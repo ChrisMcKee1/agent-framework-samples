@@ -233,10 +233,30 @@ agents/
 
 **Language-Specific Structure:**
 
-- Python agents follow DevUI directory structure above
-- C# samples organized in parallel `/csharp/` folder with equivalent testing approach
-- Each language folder contains `/agents/` and `/workflows/` subfolders
-- README files in each agent/workflow explain the learning objective and link to Microsoft Learn docs
+**Python (DevUI Multi-Agent Discovery)**:
+- Agents in `/agents/<agent_name>/` with two-file pattern (`agent.py` + `__init__.py`)
+- DevUI CLI discovers all agents: `devui ./agents --port 8080 --tracing`
+- Each agent independently testable via programmatic `serve()` or CLI discovery
+- `.env` files auto-loaded per agent or from parent `/agents/` directory
+- Directory names become entity IDs (snake_case: `hello_agent`, `azure_foundry_agent`)
+
+**C# (Aspire Orchestration with Microservices Architecture)**:
+- **AppHost** (`AgentFramework.AppHost`): Main orchestration entry point, manages service discovery and health checks
+- **Blazor Frontend** (`AgentFramework.Web`): Shared UI consuming all agent APIs (analogous to Python's DevUI)
+- **Agent API Services** (`AgentFramework.<AgentName>/`): Each learning scenario is a separate Web API project
+  - `AgentFramework.AzureOpenAIChatCompletionAgent/` - Teaches ChatClientAgent + Microsoft.Extensions.AI pattern
+  - `AgentFramework.AzureFoundryAgent/` - Teaches Azure AI Foundry integration with comprehensive error handling
+  - Each API service exposes `/chat` endpoint, health checks, and OpenAPI spec
+- **Configuration**: User secrets per project (`dotnet user-secrets set`), NOT `.env` files (.NET best practice)
+- **Silo'd Patterns**: Each API demonstrates different DI patterns, error handling strategies, middleware configurations
+- **ServiceDefaults**: Shared health checks, OpenTelemetry, service discovery via `builder.AddServiceDefaults()`
+
+**C# Architecture Rationale**:
+- Mirrors Python's multi-agent pattern: AppHost orchestrates like DevUI CLI discovers
+- Microservices enable clear learning boundaries (one API = one agent concept)
+- Blazor frontend provides unified testing interface (like DevUI aggregates Python agents)
+- Production-ready: Web APIs deployable to Azure Container Apps, AKS, App Service
+- Each project independently runnable for focused learning (e.g., `dotnet run --project AgentFramework.AzureOpenAIChatCompletionAgent`)
 
 **Programmatic vs. CLI Launch:**
 
