@@ -1,34 +1,39 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version: 1.0.0 → 1.1.0
-Modified: Added Principle VIII - Linear Code Over Abstraction
-
-Added Sections:
-- Principle VIII: Linear Code Over Abstraction (NON-NEGOTIABLE)
-- Requirement to avoid AI-generated helper classes and abstractions
-- Mandate for self-contained, top-to-bottom readable code
-- Focus on SDK mastery over language patterns
+Version: 1.2.0 → 1.2.1
+Modified: Clarified DevUI two-file pattern based on successful hello_agent implementation
 
 Modified Sections:
-- Updated principle count from 7 to 8 principles
-- Learning objectives emphasize linear learning progression
+- DevUI-Compatible Agent/Workflow Structure: Updated with explicit two-file pattern (agent.py + __init__.py)
+- Added code examples for both files showing exact implementation
+- Emphasized module-level agent creation requirement
+- Clarified async credentials usage (azure.identity.aio.AzureCliCredential)
+- Updated Key Requirements to reflect two-file pattern as REQUIRED
 
 Rationale:
-- AI code generation tools (Copilot, ChatGPT, etc.) reflexively add abstraction
-- Learners struggle when jumping between classes/methods to understand one concept
-- SDK patterns are obscured by organizational scaffolding
-- Need to master the framework itself, not software engineering principles
+- Successful implementation of hello_agent revealed correct DevUI discovery pattern
+- Two-file structure (agent.py + __init__.py) follows Python best practices
+- Module-level agent creation is required for DevUI CLI discovery
+- Async credentials (azure.identity.aio) are mandatory for AzureAIAgentClient
+- Previous single-file pattern in __init__.py was incorrect and caused discovery issues
+
+Lessons Learned:
+- DevUI discovery requires module-level exports, not function-level
+- agent.py contains implementation logic
+- __init__.py imports and exports for clean module interface
+- This pattern enables both programmatic serve() and CLI discovery
 
 Templates Requiring Updates:
-⚠ .specify/templates/plan-template.md - Add Agent Framework specific plan sections
-⚠ .specify/templates/spec-template.md - Add agent/workflow specification templates
-⚠ .specify/templates/tasks-template.md - Add agent/workflow task categories
-⚠ All template files - Add guidance to avoid abstraction in learning samples
+✅ constitution.md - Updated with two-file pattern
+✅ copilot-instructions.md - Updated with matching patterns
+⚠ .specify/templates/agent-file-template.md - Should be split into two templates
+⚠ specs/001-setup-devui-pip/tasks.md - Update T007 validation to reflect two-file pattern
 
 Previous Version Info:
+Version: 1.1.0 → 1.2.0 (Added DevUI directory structure requirements)
+Version: 1.0.0 → 1.1.0 (Added Principle VIII - Linear Code Over Abstraction)
 Version: 0.0.0 → 1.0.0 (Initial constitution creation)
-Added: All core principles (7 principles), Learning objectives, Folder structure, Governance
 -->
 
 # Microsoft Agent Framework Learning Kit Constitution
@@ -80,12 +85,14 @@ Added: All core principles (7 principles), Learning objectives, Folder structure
 
 **Requirements:**
 
-- Dev UI is configured and operational for both C# and Python projects
-- Agents are validated interactively in Dev UI during development
-- Dev UI test sessions are documented (screenshots, conversation logs)
-- No agent is considered "complete" until tested in Dev UI
+- Dev UI (`agent-framework-devui`) is installed and operational for Python projects (`pip install agent-framework-devui --pre`)
+- Agents are validated interactively in Dev UI during development via programmatic `serve()` or CLI `devui ./agents`
+- Dev UI test sessions are documented (screenshots, conversation logs, telemetry traces)
+- Telemetry viewing MUST be enabled during testing (`--tracing framework|workflow|all` for CLI or console output for programmatic)
+- No agent is considered "complete" until tested in Dev UI with visible telemetry
+- Agent/workflow directories follow DevUI discovery pattern (`__init__.py` exports, `.env` support)
 
-**Rationale:** The Agent Framework provides Dev UI specifically for rapid testing without deployment overhead. Leveraging it ensures agents work as expected before Teams/Copilot integration.
+**Rationale:** The Agent Framework provides Dev UI specifically for rapid testing without deployment overhead. DevUI includes built-in telemetry viewing, OpenAI-compatible API, and sample gallery to accelerate learning. Leveraging it ensures agents work as expected before Teams/Copilot integration.
 
 ### V. Observability and Telemetry
 
@@ -119,12 +126,13 @@ Added: All core principles (7 principles), Learning objectives, Folder structure
 
 **Requirements:**
 
-- Samples use hardcoded configs initially; externalize only when needed
+- Samples use hardcoded configs initially; externalize to `.env` when agent becomes multi-file or requires DevUI CLI discovery
+- `.env` files leverage DevUI auto-loading: placed in agent directory or parent entities directory
 - "Hello World" equivalents exist for every major capability
-- Refactoring is documented with before/after comparisons
+- Refactoring is documented with before/after comparisons (e.g., single-file → DevUI-discoverable structure)
 - YAGNI principle: do not add features until they are required by learning objectives
 
-**Rationale:** This is a learning kit, not a production framework. Simple, clear examples accelerate understanding. Complexity can be layered in advanced sections.
+**Rationale:** This is a learning kit, not a production framework. Simple, clear examples accelerate understanding. DevUI's `.env` auto-loading enables progression from inline configs to externalized settings without configuration complexity. Complexity can be layered in advanced sections.
 
 ### VIII. Linear Code Over Abstraction (NON-NEGOTIABLE)
 
@@ -159,24 +167,81 @@ Added: All core principles (7 principles), Learning objectives, Folder structure
 
 ## Folder Structure and Organization
 
-**Folder structure MUST align with Microsoft Learn documentation** to facilitate cross-referencing and learning.
+**Folder structure MUST align with DevUI discovery patterns and Microsoft Learn documentation** to facilitate cross-referencing, learning, and rapid testing.
 
 **Required Top-Level Folders:**
 
-- /agents/ - Agent type samples (chat-client, azure-ai, openai-assistants, responses, custom)
-- /agents/tools/ - Function tools, code interpreter, file search, MCP, OpenAPI
-- /agents/memory/ - ContextProviders, thread persistence, memory patterns
-- /workflows/ - Workflow orchestration samples (sequential, concurrent, magentic)
-- /workflows/patterns/ - Specific patterns (fan-out/fan-in, conditional, visualization)
-- /dev-ui/ - Dev UI configuration, testing guides, sample sessions
-- /tests/ - Unit and integration tests for all samples
-- /docs/ - Learning notes, architecture diagrams, decision logs
+- `/agents/` - Agent type samples (chat-client, azure-ai, openai-assistants, responses, custom)
+- `/agents/tools/` - Function tools, code interpreter, file search, MCP, OpenAPI
+- `/agents/memory/` - ContextProviders, thread persistence, memory patterns
+- `/workflows/` - Workflow orchestration samples (sequential, concurrent, magentic)
+- `/workflows/patterns/` - Specific patterns (fan-out/fan-in, conditional, visualization)
+- `/dev-ui/` - DevUI configuration, testing guides, sample sessions
+- `/tests/` - Unit and integration tests for all samples
+- `/docs/` - Learning notes, architecture diagrams, decision logs
+
+**DevUI-Compatible Agent/Workflow Structure:**
+
+Each agent or workflow MUST be organized for DevUI discovery following this pattern:
+
+```
+agents/
+├── hello_agent/
+│   ├── __init__.py      # MUST export: from .agent import agent; __all__ = ["agent"]
+│   ├── agent.py         # REQUIRED: Implementation with agent = AzureAIAgentClient(...).create_agent(...)
+│   ├── .env             # Optional: API keys, config vars (auto-loaded by DevUI)
+│   └── README.md        # Mandatory: learning objective, usage, links to docs
+└── .env                 # Optional: shared environment variables
+```
+
+**Critical Pattern - Two-File Structure:**
+
+1. **`agent.py`** (Implementation file):
+   ```python
+   from agent_framework.azure import AzureAIAgentClient
+   from azure.identity.aio import AzureCliCredential
+   
+   credential = AzureCliCredential()
+   agent = AzureAIAgentClient(
+       project_endpoint="https://...",
+       model_deployment_name="gpt-5",
+       async_credential=credential
+   ).create_agent(
+       instructions="You are a helpful assistant.",
+       name="HelloAgent"
+   )
+   ```
+
+2. **`__init__.py`** (Export file):
+   ```python
+   """Agent module exports for DevUI discovery"""
+   from .agent import agent
+   __all__ = ["agent"]
+   ```
+
+**Key Requirements for DevUI Discovery:**
+
+1. **Two-File Pattern (REQUIRED)**: 
+   - `agent.py` contains implementation with module-level `agent` variable
+   - `__init__.py` imports and exports the agent for DevUI discovery
+   - This follows Python best practices and enables clean module organization
+2. **Async Credentials**: Use `azure.identity.aio.AzureCliCredential` with `async_credential` parameter
+3. **Module-Level Export**: Agent must be created at module level (not inside functions) for DevUI to discover
+4. **Environment Variables**: `.env` files are auto-loaded by DevUI (per-agent or shared parent directory)
+5. **Naming Convention**: Directory names become entity IDs in DevUI (use snake_case: `hello_agent`, `my_workflow`)
+6. **Self-Contained Principle**: Each agent directory is independently testable via programmatic `serve()` or CLI discovery
 
 **Language-Specific Structure:**
 
-- Each major folder contains /csharp/ and /python/ subfolders
-- Shared utilities and configs live in /shared/
-- README files in each folder explain the learning objective and link to Microsoft Learn docs
+- Python agents follow DevUI directory structure above
+- C# samples organized in parallel `/csharp/` folder with equivalent testing approach
+- Each language folder contains `/agents/` and `/workflows/` subfolders
+- README files in each agent/workflow explain the learning objective and link to Microsoft Learn docs
+
+**Programmatic vs. CLI Launch:**
+
+- **Programmatic** (Principle VIII compliance): Single-file samples use `serve(entities=[agent])` without directory structure
+- **CLI-based** (multi-sample organization): Use DevUI directory structure for discovery via `devui ./agents --port 8080`
 
 ## Governance
 
@@ -202,4 +267,4 @@ Added: All core principles (7 principles), Learning objectives, Folder structure
 - Version increments follow the rules above
 - Each version change is logged in the Sync Impact Report (top of file)
 
-**Version**: 1.1.0 | **Ratified**: 2025-10-07 | **Last Amended**: 2025-10-07
+**Version**: 1.2.1 | **Ratified**: 2025-10-07 | **Last Amended**: 2025-10-07
