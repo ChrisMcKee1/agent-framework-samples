@@ -633,50 +633,9 @@ var agent = await client.Administration.CreateAgentAsync(
 ## Advanced Patterns (Production Scenarios)
 
 ### [ ] Task 15: Embeddings & Vector Stores
+
 **Research Queries**:
-1. `Azure AI Foundry Agent Service OpenAPI tools import REST APIs specification`
-2. `Azure AI Foundry Agent Service OpenAPI managed identity authentication keyless`
-3. `Azure AI Foundry Agent Service OpenAPI dynamic tool generation swagger`
 
-**Topics Covered**:
-- Import REST APIs via OpenAPI specification
-- Managed Identity Authentication for OpenAPI Tools
-- Enable system-assigned managed identity on Azure AI Foundry resource
-- Assign proper role (e.g., Reader) to target resource
-- Dynamic tool generation from specs
-
-**C# Code Example**:
-```csharp
-// 1. Enable managed identity on Azure AI Foundry resource (Portal)
-// 2. Assign role to target resource:
-// az role assignment create --assignee <foundry-managed-identity> \
-//   --role "Reader" --scope /subscriptions/<sub>/resourceGroups/<rg>/providers/<resource>
-
-// 3. Import OpenAPI spec with managed identity auth
-var openApiTool = new OpenApiToolDefinition
-{
-    Name = "MyAPI",
-    Description = "Custom REST API",
-    SpecificationUrl = "https://api.example.com/swagger.json",
-    Authentication = new ManagedIdentityAuthentication()
-};
-
-var agent = await client.CreateAgentAsync(
-    model: "gpt-4o-mini",
-    name: "APIAgent",
-    instructions: "Use the OpenAPI tool to interact with external APIs.",
-    tools: new[] { openApiTool }
-);
-```
-
-**Docs**: [OpenAPI Tools](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/tools/openapi-spec)
-
----
-
-## Advanced Patterns (Production Scenarios)
-
-### [ ] Task 16: Embeddings & Vector Stores
-**Research Queries**:
 1. `Azure OpenAI embeddings API text-embedding-3-large C#`
 2. `Azure AI Foundry Agent Service vector store programmatic management create query`
 3. `Azure AI Foundry Agent Service embeddings similarity search cosine distance`

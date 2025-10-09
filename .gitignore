@@ -533,3 +533,6 @@ notes/
 # Agent telemetry/logs (if generated)
 *.telemetry.json
 *.otel.json
+
+# Research directory (has its own git repo)
+specs/Azure AI Foundry Agent Service Research/
