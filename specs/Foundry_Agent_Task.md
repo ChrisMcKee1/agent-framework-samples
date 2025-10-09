@@ -8,7 +8,7 @@
 
 ## Foundation (Getting Started)
 
-### [ ] Task 1: Setup & Authentication
+### [✅] Task 1: Setup & Authentication
 **Research Queries** (Microsoft Docs Search):
 1. `Azure AI Foundry Agent Service authentication DefaultAzureCredential AzureCliCredential C#`
 2. `Azure AI Foundry Agent Service keyless authentication managed identity best practices`
@@ -36,7 +36,7 @@ var client = new PersistentAgentsClient(
 
 ---
 
-### [ ] Task 2: Create Your First Agent
+### [✅] Task 2: Create Your First Agent
 **Research Queries**:
 1. `Azure AI Foundry Agent Service CreateAgentAsync PersistentAgentsClient C#`
 2. `Azure AI Foundry Agent Service agent configuration model deployment instructions`
@@ -62,7 +62,7 @@ var agent = await client.CreateAgentAsync(
 
 ---
 
-### [ ] Task 3: Agent Retrieval & Management
+### [✅] Task 3: Agent Retrieval & Management
 **Research Queries**:
 1. `Azure AI Foundry Agent Service GetAgentAsync ListAgentsAsync retrieve agents C#`
 2. `Azure AI Foundry Agent Service UpdateAgentAsync modify agent configuration`
@@ -95,7 +95,7 @@ await client.DeleteAgentAsync("agent-id");
 
 ## Core Concepts (Conversation Patterns)
 
-### [ ] Task 4: Threads (Conversation Sessions)
+### [✅] Task 4: Threads (Conversation Sessions)
 **Research Queries**:
 1. `Azure AI Foundry Agent Service CreateThreadAsync conversation sessions C#`
 2. `Azure AI Foundry Agent Service thread lifecycle management metadata`
@@ -122,7 +122,7 @@ var thread = await client.CreateThreadAsync(new ThreadCreationOptions
 
 ---
 
-### [ ] Task 5: Messages
+### [✅] Task 5: Messages
 **Research Queries**:
 1. `Azure AI Foundry Agent Service CreateMessageAsync user assistant messages C#`
 2. `Azure AI Foundry Agent Service ListMessagesAsync GetMessageAsync message history`
@@ -148,7 +148,7 @@ var message = await client.GetMessageAsync(thread.Id, "message-id");
 
 ---
 
-### [ ] Task 6: Runs (Agent Executions)
+### [✅] Task 6: Runs (Agent Executions)
 **Research Queries**:
 1. `Azure AI Foundry Agent Service CreateRunAsync run execution polling C#`
 2. `Azure AI Foundry Agent Service run status queued in_progress completed requires_action failed`
@@ -180,7 +180,7 @@ if (run.Status == RunStatus.InProgress)
 
 ---
 
-### [ ] Task 7: Streaming Responses
+### [✅] Task 7: Streaming Responses
 **Research Queries**:
 1. `Azure AI Foundry Agent Service streaming responses real-time C#`
 2. `Azure AI Foundry Agent Service async streaming patterns IAsyncEnumerable`
@@ -208,7 +208,7 @@ await foreach (var streamEvent in client.CreateRunStreamingAsync(thread.Id, agen
 
 ## Tools & Capabilities (Function Calling & Built-in Tools)
 
-### [ ] Task 8: Function Calling (Custom Tools)
+### [✅] Task 8: Function Calling (Custom Tools)
 **Research Queries**:
 1. `Azure AI Foundry Agent Service function calling custom tools schema C#`
 2. `Azure AI Foundry Agent Service requires_action run status tool outputs submit`
@@ -260,7 +260,7 @@ if (run.Status == RunStatus.RequiresAction)
 
 ---
 
-### [ ] Task 9: Code Interpreter
+### [✅] Task 9: Code Interpreter
 **Research Queries**:
 1. `Azure AI Foundry Agent Service Code Interpreter tool enable Python execution`
 2. `Azure AI Foundry Agent Service Code Interpreter upload files CSV data analysis`
@@ -294,7 +294,7 @@ await client.CreateMessageAsync(thread.Id, MessageRole.User,
 
 ---
 
-### [ ] Task 10: Azure AI Search Tool (Comprehensive: Setup, Integration & Security)
+### [✅] Task 10: Azure AI Search Tool (Comprehensive: Setup, Integration & Security)
 
 **NOTE**: This task covers the full Azure AI Search integration lifecycle, combining what was originally Tasks 10 (Setup & Authentication), 11 (Agent Integration), and 12 (Document-Level Security) into one comprehensive learning module.
 
@@ -447,74 +447,8 @@ public async Task<IActionResult> ChatWithAgent([FromBody] ChatRequest request)
 
 ---
 
-### [ ] Task 11: User Authentication Context in Agent Conversations
-**Research Queries**:
-1. `Azure AI Foundry Agent Service user authentication context claims identity`
-2. `Microsoft Entra ID token claims groups object ID UPN extract C#`
-3. `Azure AI Search dynamic filters per-user content authenticated anonymous users`
+### [✅] Task 11: File Search (Vector Store)
 
-**Topics Covered**:
-- Authenticated vs. Unauthenticated Users
-- Detect user authentication status in agent API
-- Extract user identity (Microsoft Entra ID object ID, UPN, groups)
-- Pass user context to Azure AI Search filters
-- Dynamic filter generation based on user claims
-- Handle anonymous user scenarios (public content only)
-
-**C# Code Example**:
-```csharp
-// In ASP.NET Core API endpoint
-public async Task<IActionResult> ChatWithAgent([FromBody] ChatRequest request)
-{
-    // Extract user's groups from token claims
-    var userGroups = HttpContext.User.Claims
-        .Where(c => c.Type == "groups")
-        .Select(c => c.Value)
-        .ToList();
-    
-    // Handle anonymous users
-    string filter;
-    if (HttpContext.User.Identity?.IsAuthenticated == true && userGroups.Any())
-    {
-        // Authenticated: filter by user's groups
-        filter = $"group_ids/any(g: search.in(g, '{string.Join(",", userGroups)}', ','))";
-    }
-    else
-    {
-        // Anonymous: public content only
-        filter = "security_level eq 'public'";
-    }
-    
-    // Create search tool with user-specific filter
-    var searchTool = new AzureAISearchToolDefinition
-    {
-        ConnectionName = "my-search-connection",
-        IndexName = "my-index",
-        Filter = filter
-    };
-    
-    var agent = await client.CreateAgentAsync(
-        model: "gpt-4o-mini",
-        name: "UserAwareAgent",
-        instructions: "Use search to answer questions based on user's permissions.",
-        tools: new[] { searchTool }
-    );
-    
-    // Create thread and run
-    var thread = await client.CreateThreadAsync();
-    await client.CreateMessageAsync(thread.Id, MessageRole.User, request.Message);
-    var run = await client.CreateRunAsync(thread.Id, agent.Id);
-    
-    // Return response
-    return Ok(new { response = run.Result });
-}
-```
-
-**Docs**: [Azure AI Foundry Connectivity](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/planning#establish-connectivity-with-other-azure-services)
-
----
-
-### [ ] Task 12: File Search (Vector Store)
 **Research Queries**:
 1. `Azure AI Foundry Agent Service File Search tool vector store upload documents`
 2. `Azure AI Foundry Agent Service vector store chunking strategies embedding models`
@@ -564,17 +498,21 @@ var agent = await client.CreateAgentAsync(
 
 ---
 
-### [ ] Task 13: Bing Search
+### [✅] Task 12: Bing Search
+
 **Research Queries**:
+
 1. `Azure AI Foundry Agent Service Bing Search tool web grounding enable`
 2. `Azure AI Foundry Agent Service Bing Search API integration configuration`
 3. `Azure AI Foundry Agent Service Bing Search real-time web data queries`
 
 **Topics Covered**:
+
 - Enable Bing Search tool for web grounding
 - Bing Search API integration
 
 **C# Code Example**:
+
 ```csharp
 var agent = await client.CreateAgentAsync(
     model: "gpt-4o-mini",
@@ -586,40 +524,115 @@ var agent = await client.CreateAgentAsync(
 
 **Docs**: [Bing Search](https://learn.microsoft.com/en-us/azure/ai-services/agents/tools/bing-search)
 
+**Documentation File**: `sections/12-bing-search.md` (215 lines)
+
 ---
 
-### [ ] Task 14: Azure Functions Tool
+### [✅] Task 13: Azure Functions Tool
+
 **Research Queries**:
-1. `Azure AI Foundry Agent Service Azure Functions tool HTTP triggered functions`
-2. `Azure AI Foundry Agent Service Azure Functions integration call external APIs`
-3. `Azure AI Foundry Agent Service Azure Functions authentication managed identity`
+
+1. `Azure AI Foundry Agent Service Azure Functions tool Storage Queue asynchronous processing`
+2. `Azure AI Foundry Agent Service Azure Functions queue-based tool integration`
+3. `Azure AI Foundry Agent Service Azure Functions correlation ID output queue patterns`
 
 **Topics Covered**:
-- Call Azure Functions from agent
-- HTTP-triggered functions as tools
+
+- Azure Functions tool with queue-based async execution
+- Storage Queue integration (input/output queues)
+- Correlation ID for response matching
+- RBAC requirements (5 roles for AI Project + Function)
+- When to use vs. OpenAPI tool for HTTP-triggered functions
 
 **C# Code Example**:
+
 ```csharp
-var functionTool = new AzureFunctionToolDefinition
-{
-    Name = "ProcessData",
-    Description = "Processes data via Azure Function",
-    FunctionUrl = "https://my-function-app.azurewebsites.net/api/process"
-};
+var functionTool = new AzureFunctionToolDefinition(
+    name: "ProcessData",
+    description: "Processes data via Azure Function with queue-based execution",
+    inputBinding: new AzureFunctionBinding(
+        new AzureFunctionStorageQueue(
+            queueName: "function-input",
+            storageServiceEndpoint: "https://mystorage.queue.core.windows.net"
+        )
+    ),
+    outputBinding: new AzureFunctionBinding(
+        new AzureFunctionStorageQueue(
+            queueName: "function-output",
+            storageServiceEndpoint: "https://mystorage.queue.core.windows.net"
+        )
+    ),
+    parameters: BinaryData.FromObjectAsJson(new
+    {
+        Type = "object",
+        Properties = new
+        {
+            query = new { Type = "string", Description = "The data to process" }
+        }
+    })
+);
 
 var agent = await client.CreateAgentAsync(
     model: "gpt-4o-mini",
     name: "FunctionAgent",
-    instructions: "Call Azure Functions when data processing is needed.",
+    instructions: "Call Azure Functions for long-running data processing.",
     tools: new[] { functionTool }
 );
 ```
 
 **Docs**: [Azure Functions Tool](https://learn.microsoft.com/en-us/azure/ai-services/agents/tools/azure-functions)
 
+**Documentation File**: `sections/13-azure-functions.md` (377 lines - queue-based architecture)
+
 ---
 
-### [ ] Task 15: OpenAPI Tools
+### [✅] Task 14: OpenAPI Tools
+
+**Research Queries**:
+
+1. `Azure AI Foundry Agent Service OpenAPI tools import REST APIs specification`
+2. `Azure AI Foundry Agent Service OpenAPI managed identity authentication keyless`
+3. `Azure AI Foundry Agent Service OpenAPI operationId requirement server URL spec format`
+
+**Topics Covered**:
+
+- Import REST APIs via OpenAPI 3.0 specification
+- Three authentication options: managed identity (recommended), API key, anonymous
+- operationId requirement (Azure AI Foundry specific, not OpenAPI standard)
+- Server URL must be in spec
+- When to use vs. Function Calling vs. Azure Functions tool
+
+**C# Code Example**:
+
+```csharp
+// Managed identity pattern (recommended)
+var openApiTool = new OpenApiToolDefinition(
+    name: "MyAPI",
+    description: "Custom REST API",
+    spec: BinaryData.FromBytes(File.ReadAllBytes("spec.json")),
+    openApiAuthentication: new OpenApiManagedAuthDetails
+    {
+        Audience = "https://cognitiveservices.azure.com/"
+    }
+);
+
+var agent = await client.Administration.CreateAgentAsync(
+    model: "gpt-4o-mini",
+    name: "APIAgent",
+    instructions: "Use the OpenAPI tool to interact with external APIs.",
+    tools: [openApiTool]
+);
+```
+
+**Docs**: [OpenAPI Tools](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/tools/openapi-spec)
+
+**Documentation File**: `sections/14-openapi-tools.md` (271 lines - three auth patterns)
+
+---
+
+## Advanced Patterns (Production Scenarios)
+
+### [ ] Task 15: Embeddings & Vector Stores
 **Research Queries**:
 1. `Azure AI Foundry Agent Service OpenAPI tools import REST APIs specification`
 2. `Azure AI Foundry Agent Service OpenAPI managed identity authentication keyless`
