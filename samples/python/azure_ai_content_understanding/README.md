@@ -420,19 +420,19 @@ Each executor is independently testable and shows data flow explicitly via `ctx.
 ┌──────────────────────────────────────────────────────────────┐
 │             Multi-Step Workflow (4 Executors)                │
 │                                                              │
-│  ┌────────────┐      ┌────────────┐      ┌────────────┐    │
-│  │ discover_  │──────▶│  create_   │──────▶│ process_   │    │
-│  │   files    │ List │  analyzer  │ Dict │   files    │    │
-│  │            │◀Path▶│            │◀─────▶│            │    │
-│  └────────────┘      └────────────┘      └─────┬──────┘    │
-│                                                 │ Dict      │
-│                                                 ▼           │
-│                                          ┌────────────┐     │
-│                                          │   save_    │     │
-│                                          │  results   │     │
-│                                          └────────────┘     │
+│  ┌────────────┐      ┌────────────┐      ┌────────────┐      │
+│  │ discover_  │──────▶│  create_   │──────▶│ process_│      │
+│  │   files    │ List │  analyzer  │ Dict │   files    │      │
+│  │            │◀Path▶│            │◀─────▶│         │      │
+│  └────────────┘      └────────────┘      └──────┬─────┘      │
+│                                                 │ Dict       │
+│                                                 ▼            │
+│                                          ┌────────────┐      │
+│                                          │   save_    │      │
+│                                          │  results   │      │
+│                                          └────────────┘      │
 │                                                              │
-│  Each node yields individual output for DevUI visibility    │
+│  Each node yields individual output for DevUI visibility     │
 └────────────────────┬─────────────────────────────────────────┘
                      │ HTTPS + Bearer Token + OTEL Spans
                      ▼
