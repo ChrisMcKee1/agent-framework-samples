@@ -1,290 +1,293 @@
 <!--
-SYNC IMPACT REPORT
-==================
-Version: 1.2.0 → 1.2.1
-Modified: Clarified DevUI two-file pattern based on successful hello_agent implementation
+Sync Impact Report - Version 2.0.1 → 2.0.2
+==================================================
+Version Change: 2.0.1 → 2.0.2
+Change Type: PATCH (Directory structure clarification; no semantic changes)
 
 Modified Sections:
-- DevUI-Compatible Agent/Workflow Structure: Updated with explicit two-file pattern (agent.py + __init__.py)
-- Added code examples for both files showing exact implementation
-- Emphasized module-level agent creation requirement
-- Clarified async credentials usage (azure.identity.aio.AzureCliCredential)
-- Updated Key Requirements to reflect two-file pattern as REQUIRED
+- **Repository Structure**: Replaced `agents/` and `workflows/` references with `samples/python/` and `samples/csharp/`
+- **Principle I**: Updated to reference concept-based sample directories
+- **Development Workflow**: Updated paths to reflect samples/ structure
+
+Key Changes:
+- Directory structure now uses `samples/python/<concept_name>/` and `samples/csharp/<ConceptName>/`
+- Each subdirectory teaches ONE specific concept (e.g., Azure AI Content Understanding)
+- Naming conventions: snake_case (Python), PascalCase (C#)
+- Each concept directory is self-contained with README.md stating learning objective
+- Maintains all 8 constitutional principles; structure change only
 
 Rationale:
-- Successful implementation of hello_agent revealed correct DevUI discovery pattern
-- Two-file structure (agent.py + __init__.py) follows Python best practices
-- Module-level agent creation is required for DevUI CLI discovery
-- Async credentials (azure.identity.aio) are mandatory for AzureAIAgentClient
-- Previous single-file pattern in __init__.py was incorrect and caused discovery issues
+Clarified that the learning kit uses concept-based organization rather than generic "agents" and "workflows"
+folders. Each concept directory demonstrates one specific SDK feature or pattern, aligning with Principle I
+(Agent-First Development) and Principle II (Dual-Language Parity). This is a structural clarification that
+does not change any constitutional principles.
 
-Lessons Learned:
-- DevUI discovery requires module-level exports, not function-level
-- agent.py contains implementation logic
-- __init__.py imports and exports for clean module interface
-- This pattern enables both programmatic serve() and CLI discovery
-
-Templates Requiring Updates:
-✅ constitution.md - Updated with two-file pattern
-✅ copilot-instructions.md - Updated with matching patterns
-⚠ .specify/templates/agent-file-template.md - Should be split into two templates
-⚠ specs/001-setup-devui-pip/tasks.md - Update T007 validation to reflect two-file pattern
-
-Previous Version Info:
-Version: 1.1.0 → 1.2.0 (Added DevUI directory structure requirements)
-Version: 1.0.0 → 1.1.0 (Added Principle VIII - Linear Code Over Abstraction)
-Version: 0.0.0 → 1.0.0 (Initial constitution creation)
+Previous Version History:
+- Version 2.0.0 → 2.0.1: Added language-specific testing guidance and SDK abstraction clarifications
 -->
 
 # Microsoft Agent Framework Learning Kit Constitution
 
 ## Core Principles
 
-### I. Agent-First Development
+### Principle I: Agent-First Development
 
-**All learning starts with agents.** Every sample, exercise, or test MUST demonstrate a complete agent pattern before introducing complexity. Agents are the fundamental unit of this framework.
+Every sample starts with a working agent before adding complexity. This principle ensures:
 
-**Requirements:**
+- Agents are the primary unit of composition
+- Each sample demonstrates ONE clear concept (e.g., Azure AI Content Understanding, function calling, memory)
+- Sample structure: `samples/python/<concept_name>/` and `samples/csharp/<ConceptName>/`
+- Each concept directory is self-contained with all files needed to demonstrate that ONE feature
+- Additional features (tools, workflows, persistence) are layered incrementally
+- Developers can run and understand samples within minutes of cloning
 
-- Each sample includes a working agent with clear instructions and purpose
-- Agents are created, run, and validated before being composed into workflows
-- Agent types (ChatClient, Azure AI Foundry, OpenAI Assistants, Responses) are explored systematically
-- All agents must have observable behavior (inputs, outputs, telemetry)
+**Rationale**: Learning compounds when foundational patterns work first. Complex multi-agent
+systems become tractable when developers master single-agent mechanics through working examples.
+Concept-based organization ensures each directory teaches exactly one SDK pattern.
 
-**Rationale:** The Microsoft Agent Framework is built on agents as first-class citizens. Understanding individual agents before orchestrating them is essential for mastery.
+### Principle II: Dual-Language Parity
 
-### II. Dual-Language Parity
+C# and Python MUST achieve functional parity across all concept samples. This principle requires:
 
-**C# and Python implementations MUST achieve functional parity.** Both languages receive equal treatment in learning materials, samples, and test coverage.
+- Identical capabilities demonstrated in both `samples/python/` and `samples/csharp/` folders
+- Matching folder structure (e.g., `samples/python/azure_ai_content_understanding/` mirrors `samples/csharp/AzureAIContentUnderstanding/`)
+- Naming conventions: snake_case for Python directories, PascalCase for C# directories
+- Equivalent authentication patterns (AzureCliCredential in both SDKs)
+- Parallel observability (OpenTelemetry enabled identically)
+- Each concept implemented in both languages with identical learning objectives
 
-**Requirements:**
+**Rationale**: Microsoft Agent Framework targets both ecosystems equally. Developers switching
+languages or working in hybrid teams must find familiar patterns regardless of language choice.
+Concept-based parity ensures learners can switch languages while maintaining conceptual continuity.
 
-- Every agent pattern has both C# and Python implementations
-- Folder structure mirrors across language boundaries (/csharp/ and /python/)
-- Identical capabilities are demonstrated (tools, memory, threads, persistence)
-- Documentation explains language-specific idioms when they differ
+### Principle III: Workflow Orchestration as Composition
 
-**Rationale:** The Agent Framework officially supports both C# and Python. This project aims to master both SDKs and understand their respective strengths.
+Workflows are explicit agent compositions demonstrating orchestration patterns:
 
-### III. Workflow Orchestration as Composition
+- Sequential: Agent A → Agent B → Agent C (pipeline pattern)
+- Fan-out: Agent A → [Agent B, Agent C, Agent D] → Aggregate (parallel execution)
+- Conditional: Agent A → decision → Agent B OR Agent C (dynamic routing)
+- Each workflow sample shows raw orchestration code (not hidden behind abstractions)
 
-**Workflows are compositions of agents and executors.** They MUST NOT obscure the underlying agent behavior. Complexity is introduced incrementally: single agent → sequential → fan-out/fan-in → conditional routing.
+**Rationale**: Understanding agent coordination requires seeing the orchestration logic explicitly.
+Production frameworks can abstract later; learning requires visible control flow.
 
-**Requirements:**
+### Principle IV: Dev UI Testing as Continuous Validation
 
-- Workflows start from documented agent examples
-- Each workflow pattern (sequential, concurrent, magentic) has dedicated samples
-- Edges and executors are explicitly defined and testable
-- Workflow visualization is generated for all complex workflows (Mermaid, SVG)
+All agents MUST be testable locally before any production deployment. Testing tools are **language-specific**:
 
-**Rationale:** Workflows empower orchestration of multiple agents. Learning them as explicit compositions (not magic) ensures developers understand control flow and debugging.
+**Python**:
 
-### IV. Dev UI Testing as Continuous Validation
+- Primary tool: `agent-framework-devui` (pip package)
+- Programmatic API: `from agent_framework.devui import serve`
+- CLI discovery: `devui ./agents --port 8080 --tracing framework`
+- Two-file pattern enforced: `agent.py` (implementation) + `__init__.py` (export)
+- Module-level agent variable required (NOT function-wrapped)
 
-**Dev UI is the primary testing interface.** All agents MUST be testable through the Dev UI before deployment to production channels.
+**C#**:
 
-**Requirements:**
+- Current tool: Bot Framework Emulator (temporary solution per Microsoft)
+- Microsoft documentation states: "will be updated with improved tool soon"
+- Future: Expect Python DevUI parity when C# tool released
 
-- Dev UI (`agent-framework-devui`) is installed and operational for Python projects (`pip install agent-framework-devui --pre`)
-- Agents are validated interactively in Dev UI during development via programmatic `serve()` or CLI `devui ./agents`
-- Dev UI test sessions are documented (screenshots, conversation logs, telemetry traces)
-- Telemetry viewing MUST be enabled during testing (`--tracing framework|workflow|all` for CLI or console output for programmatic)
-- No agent is considered "complete" until tested in Dev UI with visible telemetry
-- Agent/workflow directories follow DevUI discovery pattern (`__init__.py` exports, `.env` support)
+**Optional (Both Languages)**:
 
-**Rationale:** The Agent Framework provides Dev UI specifically for rapid testing without deployment overhead. DevUI includes built-in telemetry viewing, OpenAI-compatible API, and sample gallery to accelerate learning. Leveraging it ensures agents work as expected before Teams/Copilot integration.
+- Microsoft 365 Agents Playground: Teams/Copilot integration testing
+- Installation: npm/winget available
 
-### V. Observability and Telemetry
+**DevUI Testing Validates**:
 
-**All agents and workflows emit telemetry.** Tracing, logging, and metrics are built-in from the start, not bolted on later.
+- Authentication (Azure CLI credentials)
+- Tool execution (function calling)
+- Telemetry (OpenTelemetry events)
+- Multi-turn conversations (thread/run lifecycle)
 
-**Requirements:**
+**Rationale**: DevUI enables zero-deployment validation. Developers confirm agent behavior locally
+before introducing cloud complexity, accelerating the learning feedback loop. Language-specific
+tools reflect Microsoft's preview-stage Agent Framework SDK maturity.
 
-- OpenTelemetry is enabled for all agents (via .UseOpenTelemetry() or equivalent)
-- LLM/GenAI telemetry events are captured when agents invoke models
-- Workflow executions emit event streams (AgentRunUpdateEvent, ExecutorEvent)
-- Telemetry is viewable in console, logs, or observability dashboard
+### Principle V: Observability and Telemetry
 
-**Rationale:** Agent behavior is non-deterministic. Observability is essential for debugging, performance analysis, and understanding agent decision-making.
+OpenTelemetry enabled from the first agent; LLM/GenAI events captured by default:
 
-### VI. Persistence and State Management
+- All agents call `.UseOpenTelemetry()` (C#) or equivalent Python SDK method
+- Console output includes: model name, token counts (prompt/completion/total), request duration
+- Structured logging with timestamps and event types
+- Telemetry visible in DevUI console and compatible with Application Insights
+- No observability added "later"—instrumentation is foundational
 
-**Threads and memory are first-class concerns.** Multi-turn conversations and context persistence MUST be demonstrated for all agent types.
+**Rationale**: Observability teaches operational awareness. Developers see cost/latency/token
+implications immediately, building production intuition during learning.
 
-**Requirements:**
+### Principle VI: Persistence and State Management
 
-- AgentThread serialization/deserialization is tested for all agent types
-- Memory providers (ContextProvider/AIContextProvider) are implemented and validated
-- Stateful agents maintain context across runs (in-memory and service-backed)
-- Thread IDs, checkpoint patterns, and resumption are explicitly covered
+Threads, memory, and multi-turn conversations demonstrated for all agent types:
 
-**Rationale:** Real-world agents maintain state. Understanding threads, memory, and persistence patterns is critical for production readiness.
+- Each agent sample includes a multi-turn conversation example
+- Thread/run lifecycle explicitly shown (create thread → add messages → run → poll → extract)
+- Memory patterns demonstrated: in-memory, Azure AI Search, custom implementations
+- State management visible in code (not hidden in frameworks)
 
-### VII. Experimentation Over Premature Optimization
+**Rationale**: Production agents require conversational state. Samples must show thread mechanics
+to prepare developers for real-world stateful interactions.
 
-**Learn by doing. Iterate quickly.** Every sample prioritizes clarity and learnability over production-grade optimization.
+### Principle VII: Experimentation Over Premature Optimization
 
-**Requirements:**
+Clarity prioritized over production patterns; hardcoded configuration acceptable initially:
 
-- Samples use hardcoded configs initially; externalize to `.env` when agent becomes multi-file or requires DevUI CLI discovery
-- `.env` files leverage DevUI auto-loading: placed in agent directory or parent entities directory
-- "Hello World" equivalents exist for every major capability
-- Refactoring is documented with before/after comparisons (e.g., single-file → DevUI-discoverable structure)
-- YAGNI principle: do not add features until they are required by learning objectives
+- Inline API endpoints and model names in early samples (with `.env.template` for user values)
+- Single-file implementations preferred (exceptions justified per Principle VIII)
+- Comments explain SDK patterns, not abstraction layers
+- Optimization deferred until pattern mastered (e.g., connection pooling, retry logic, caching)
 
-**Rationale:** This is a learning kit, not a production framework. Simple, clear examples accelerate understanding. DevUI's `.env` auto-loading enables progression from inline configs to externalized settings without configuration complexity. Complexity can be layered in advanced sections.
+**Rationale**: Premature abstraction obscures learning. Hardcoded values in samples accelerate
+comprehension; production refactoring is a separate teaching moment.
 
-### VIII. Linear Code Over Abstraction (NON-NEGOTIABLE)
+### Principle VIII: Linear Code Over Abstraction (NON-NEGOTIABLE)
 
-**Code reads top-to-bottom like a script.** Learning samples MUST NOT hide concepts behind excessive abstraction, helper classes, or SOLID principles. The goal is SDK mastery, not language mastery.
+Single-file, top-to-bottom readable samples; NO **custom** helper classes, builders, or
+AI-generated abstractions:
 
-**Requirements:**
+- Sample implementation in ONE file showing raw SDK calls (e.g., `main.py`, `Program.cs`)
+- NO custom base classes, managers, coordinators, or "helper" modules
+- SDK methods called directly (e.g., `agent_client.create_agent(...)`)
+- Repeated code across concept samples is ACCEPTABLE (each sample stands alone)
+- Code comments explain SDK concepts, not abstraction rationale
+- Each concept directory in `samples/python/` or `samples/csharp/` demonstrates ONE pattern linearly
 
-- Samples are self-contained in a single file/method when possible
-- No jumping between classes, methods, or files to understand a concept
-- Each sample demonstrates ONE Agent Framework concept clearly
-- Avoid helper classes, base classes, and factories unless they are part of the SDK itself
-- Code flows linearly: setup → create agent → run → observe results
-- AI-generated abstractions (builders, managers, coordinators) are prohibited in learning samples
+**CRITICAL CLARIFICATION**: This prohibition applies to **CUSTOM abstractions in sample code**.
+Using **framework-provided SDK classes** (e.g., `ChatClientAgent`, `WorkflowBuilder`, `ChatOptions`,
+`AzureCliCredential`) is **required and encouraged**. The goal is to show raw SDK usage, NOT to
+wrap the SDK in additional abstraction layers.
 
-**Rationale:** When AI tools generate code, they reflexively add abstraction layers that obscure the actual SDK usage. Learners need to see the **raw SDK patterns** without organizational scaffolding. Master the framework first; apply software engineering principles later in production code.
+**Examples**:
 
-## Learning Objectives
+- ✅ GOOD: `agent = AzureAIAgentClient(...).create_agent(...)`  
+- ✅ GOOD: `workflow = WorkflowBuilder().add_edge(...).build()`  
+- ❌ BAD: `agent = AgentFactory.create(type='chat', config={...})`  
+- ❌ BAD: `class BaseAgent: ...` (custom base class for samples)
 
-**Primary Goal:** Master the Microsoft Agent Framework by systematically exploring all documented capabilities in both C# and Python.
+**Enforcement**: PRs introducing **custom** abstraction layers (classes inheriting from custom base
+classes, factory patterns, builders) will be REJECTED regardless of engineering merit.
 
-**Structured Learning Path:**
+**Rationale**: Custom abstraction aids production maintainability but hinders learning. Developers
+must see SDK mechanics explicitly to build mental models. Framework-provided abstractions are the
+learning target; custom wrappers hide the SDK. Once patterns are mastered through linear samples,
+developers can apply software engineering principles independently in production code.
 
-1. **Agents** - Create, run, test all agent types (ChatClient, Azure AI, OpenAI)
-2. **Tools** - Function tools, code interpreter, file search, MCP tools, OpenAPI
-3. **Memory** - ContextProviders, persistent state, thread management
-4. **Workflows** - Sequential, concurrent, fan-out/fan-in, conditional routing
-5. **Dev UI** - Interactive testing, debugging, validation
-6. **Observability** - Telemetry, tracing, LLM event capture
-7. **Integration** - Aspire hosting, deployment patterns, production readiness
+## Development Workflow
 
-**Documentation Alignment:** Folder structure mirrors the official Microsoft Learn documentation structure for discoverability and reference.
+### Spec Kit Flow (Required for All Features)
 
-## Folder Structure and Organization
+1. **Specification**: Run `.specify/scripts/powershell/create-new-feature.ps1 "description"`
+   - Generates `specs/###-feature-name/spec.md` with prioritized user stories (P1/P2/P3)
+   - Each story MUST be independently testable (delivers standalone value)
 
-**Folder structure MUST align with DevUI discovery patterns and Microsoft Learn documentation** to facilitate cross-referencing, learning, and rapid testing.
+2. **Planning**: Populate `specs/###-feature-name/plan.md`
+   - **GATE**: Constitution Check MUST pass (all 8 principles validated)
+   - Document technical context, dependencies, assumptions
+   - Justify any complexity that appears to violate principles
 
-**Required Top-Level Folders:**
+3. **Research**: Document technology decisions in `specs/###-feature-name/research.md`
+   - Explain WHY choices were made (rationale over implementation)
+   - Compare alternatives considered
+   - Link to official SDK documentation
 
-- `/agents/` - Agent type samples (chat-client, azure-ai, openai-assistants, responses, custom)
-- `/agents/tools/` - Function tools, code interpreter, file search, MCP, OpenAPI
-- `/agents/memory/` - ContextProviders, thread persistence, memory patterns
-- `/workflows/` - Workflow orchestration samples (sequential, concurrent, magentic)
-- `/workflows/patterns/` - Specific patterns (fan-out/fan-in, conditional, visualization)
-- `/dev-ui/` - DevUI configuration, testing guides, sample sessions
-- `/tests/` - Unit and integration tests for all samples
-- `/docs/` - Learning notes, architecture diagrams, decision logs
+4. **Tasks**: Generate `specs/###-feature-name/tasks.md`
+   - Organized by user story (enables incremental delivery)
+   - Each task references specific file paths
+   - Test tasks marked OPTIONAL (only if spec requires)
 
-**DevUI-Compatible Agent/Workflow Structure:**
+5. **Implementation**: Execute tasks while enforcing Principle VIII
+   - Single-file samples
+   - Test in DevUI after each agent completion
+   - Emit OpenTelemetry events
 
-Each agent or workflow MUST be organized for DevUI discovery following this pattern:
+6. **Validation**: Review `specs/###-feature-name/checklists/requirements.md`
+   - All acceptance criteria from spec.md met
+   - Constitution compliance verified (especially Principle VIII)
+   - DevUI testing completed with screenshots/logs
 
+### Configuration Security (CRITICAL)
+
+**NEVER use fallback values for environment variables in code**:
+
+```python
+# ❌ WRONG - Violates security
+endpoint = os.getenv("AZURE_ENDPOINT", "https://default.com")
+
+# ✅ CORRECT - Fail explicitly with actionable guidance
+endpoint = os.getenv("AZURE_ENDPOINT")
+if not endpoint:
+    raise ValueError(
+        "❌ AZURE_ENDPOINT not set.\n"
+        "💡 Copy .env.template to .env and configure."
+    )
 ```
-agents/
-├── hello_agent/
-│   ├── __init__.py      # MUST export: from .agent import agent; __all__ = ["agent"]
-│   ├── agent.py         # REQUIRED: Implementation with agent = AzureAIAgentClient(...).create_agent(...)
-│   ├── .env             # Optional: API keys, config vars (auto-loaded by DevUI)
-│   └── README.md        # Mandatory: learning objective, usage, links to docs
-└── .env                 # Optional: shared environment variables
-```
 
-**Critical Pattern - Two-File Structure:**
+**Rationale**: Fallback values risk committing sensitive configuration (endpoints, model names)
+to public repositories. Explicit validation with clear error messages guides developers to
+`.env.template` files.
 
-1. **`agent.py`** (Implementation file):
-   ```python
-   from agent_framework.azure import AzureAIAgentClient
-   from azure.identity.aio import AzureCliCredential
-   
-   credential = AzureCliCredential()
-   agent = AzureAIAgentClient(
-       project_endpoint="https://...",
-       model_deployment_name="gpt-5",
-       async_credential=credential
-   ).create_agent(
-       instructions="You are a helpful assistant.",
-       name="AzureOpenAIChatCompletionAgent"
-   )
-   ```
+## Quality Standards
 
-2. **`__init__.py`** (Export file):
-   ```python
-   """Agent module exports for DevUI discovery"""
-   from .agent import agent
-   __all__ = ["agent"]
-   ```
+### Pull Request Requirements
 
-**Key Requirements for DevUI Discovery:**
+- [ ] Constitution compliance verified (all 8 principles)
+- [ ] Dual-language parity (C# + Python functional equivalence)
+- [ ] DevUI testing completed (screenshots/logs in PR description)
+- [ ] OpenTelemetry enabled (telemetry events visible in console)
+- [ ] Single-file samples (NO helper classes/abstractions)
+- [ ] `.env.template` provided (no fallback values in code)
+- [ ] Checklist completed in `specs/###-feature-name/checklists/requirements.md`
 
-1. **Two-File Pattern (REQUIRED)**: 
-   - `agent.py` contains implementation with module-level `agent` variable
-   - `__init__.py` imports and exports the agent for DevUI discovery
-   - This follows Python best practices and enables clean module organization
-2. **Async Credentials**: Use `azure.identity.aio.AzureCliCredential` with `async_credential` parameter
-3. **Module-Level Export**: Agent must be created at module level (not inside functions) for DevUI to discover
-4. **Environment Variables**: `.env` files are auto-loaded by DevUI (per-agent or shared parent directory)
-5. **Naming Convention**: Directory names become entity IDs in DevUI (use snake_case: `hello_agent`, `my_workflow`)
-6. **Self-Contained Principle**: Each agent directory is independently testable via programmatic `serve()` or CLI discovery
+### Code Quality Gates
 
-**Language-Specific Structure:**
+**Python**:
 
-**Python (DevUI Multi-Agent Discovery)**:
-- Agents in `/agents/<agent_name>/` with two-file pattern (`agent.py` + `__init__.py`)
-- DevUI CLI discovers all agents: `devui ./agents --port 8080 --tracing`
-- Each agent independently testable via programmatic `serve()` or CLI discovery
-- `.env` files auto-loaded per agent or from parent `/agents/` directory
-- Directory names become entity IDs (snake_case: `hello_agent`, `azure_foundry_agent`)
+- `black agents/ workflows/ --check` (formatting)
+- `pylint agents/ workflows/` (linting)
+- `pytest tests/ -v` (tests pass if applicable)
 
-**C# (Aspire Orchestration with Microservices Architecture)**:
-- **AppHost** (`AgentFramework.AppHost`): Main orchestration entry point, manages service discovery and health checks
-- **Blazor Frontend** (`AgentFramework.Web`): Shared UI consuming all agent APIs (analogous to Python's DevUI)
-- **Agent API Services** (`AgentFramework.<AgentName>/`): Each learning scenario is a separate Web API project
-  - `AgentFramework.AzureOpenAIChatCompletionAgent/` - Teaches ChatClientAgent + Microsoft.Extensions.AI pattern
-  - `AgentFramework.AzureFoundryAgent/` - Teaches Azure AI Foundry integration with comprehensive error handling
-  - Each API service exposes `/chat` endpoint, health checks, and OpenAPI spec
-- **Configuration**: User secrets per project (`dotnet user-secrets set`), NOT `.env` files (.NET best practice)
-- **Silo'd Patterns**: Each API demonstrates different DI patterns, error handling strategies, middleware configurations
-- **ServiceDefaults**: Shared health checks, OpenTelemetry, service discovery via `builder.AddServiceDefaults()`
+**C#**:
 
-**C# Architecture Rationale**:
-- Mirrors Python's multi-agent pattern: AppHost orchestrates like DevUI CLI discovers
-- Microservices enable clear learning boundaries (one API = one agent concept)
-- Blazor frontend provides unified testing interface (like DevUI aggregates Python agents)
-- Production-ready: Web APIs deployable to Azure Container Apps, AKS, App Service
-- Each project independently runnable for focused learning (e.g., `dotnet run --project AgentFramework.AzureOpenAIChatCompletionAgent`)
+- `dotnet format --verify-no-changes` (formatting)
+- `dotnet build /warnaserror` (build with warnings as errors)
+- `dotnet test` (tests pass if applicable)
 
-**Programmatic vs. CLI Launch:**
+**DevUI**:
 
-- **Programmatic** (Principle VIII compliance): Single-file samples use `serve(entities=[agent])` without directory structure
-- **CLI-based** (multi-sample organization): Use DevUI directory structure for discovery via `devui ./agents --port 8080`
+- Launch `devui ./agents --port 8080`
+- Verify: agent responds, telemetry visible, no auth errors, response time <5s
 
 ## Governance
 
-**This constitution supersedes all other development practices** for this project. All contributions, samples, and documentation MUST comply with these principles.
+### Amendment Process
 
-**Amendment Process:**
+1. Propose changes via PR targeting `.specify/memory/constitution.md`
+2. Discuss rationale in PR comments (why principle needs modification)
+3. Update dependent templates (plan-template.md, spec-template.md, tasks-template.md)
+4. Update prompt files (.github/prompts/speckit.*.prompt.md)
+5. Require majority approval from maintainers
+6. Version bump per semantic versioning:
+   - **MAJOR**: Principle removed, redefined, or made less strict
+   - **MINOR**: New principle added or existing principle expanded
+   - **PATCH**: Clarifications, wording fixes, non-semantic changes
 
-1. Amendments require documented rationale aligned with Agent Framework best practices
-2. Major changes (new principles, removed principles) require version bump (MAJOR)
-3. Minor changes (expanded guidance, clarifications) require version bump (MINOR)
-4. Typos and formatting fixes require version bump (PATCH)
+### Compliance Review
 
-**Compliance Validation:**
+- All PRs MUST reference constitution principles addressed
+- Principle VIII (Linear Code) violations result in immediate PR rejection
+- Constitution supersedes all other development practices
+- If principles conflict with SDK updates, constitution takes precedence until amended
 
-- All pull requests verify alignment with core principles (agent-first, dual-language parity, observability, linear code)
-- Code reviews check for telemetry, Dev UI testing, and documentation completeness
-- Samples without observability or Dev UI validation are rejected
-- **Code reviews explicitly check for AI-generated abstraction patterns and reject them**
+### Version Tracking
 
-**Version Management:**
+Track all amendments in Sync Impact Report (HTML comment at file top) with:
 
-- Semantic versioning: MAJOR.MINOR.PATCH
-- Version increments follow the rules above
-- Each version change is logged in the Sync Impact Report (top of file)
+- Version change (old → new)
+- Modified/added/removed principles
+- Affected templates and prompt files
+- Rationale for changes
 
-**Version**: 1.2.1 | **Ratified**: 2025-10-07 | **Last Amended**: 2025-10-07
+**Version**: 2.0.2 | **Ratified**: 2025-10-21 | **Last Amended**: 2025-10-22

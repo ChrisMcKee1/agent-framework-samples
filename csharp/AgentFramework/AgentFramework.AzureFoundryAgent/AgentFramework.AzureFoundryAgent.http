@@ -1,6 +1,0 @@
-@AgentFramework.AzureFoundryAgent_HostAddress = http://localhost:5291
-
-GET {{AgentFramework.AzureFoundryAgent_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

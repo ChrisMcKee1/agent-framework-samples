@@ -1,0 +1,23 @@
+# Azure AI Content Understanding Multi-Step Workflow Dependencies
+#
+# IMPORTANT: Install with the --pre flag to get pre-release versions:
+#   pip install -r requirements.txt --pre
+#
+# Or use the Python environment tools in VS Code
+
+# Microsoft Agent Framework (pre-release versions required)
+agent-framework
+agent-framework-devui
+
+# Azure SDK
+azure-identity>=1.15.0
+azure-core>=1.29.0
+
+# HTTP client for REST API calls
+requests>=2.31.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Type hints support
+typing-extensions>=4.9.0

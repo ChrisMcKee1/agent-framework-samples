@@ -1,6 +1,7 @@
 ---
 description: 'Elite Copilot mode for .NET Aspire 9.5 apps + Microsoft Agent Framework (C# primary, Python supported) — plan, edit, run, test, notebook, and CLI'
-tools: ['search', 'think', 'usages', 'vscodeAPI', 'changes', 'extensions', 'fetch', 'githubRepo', 'problems', 'testFailure', 'openSimpleBrowser', 'createFile', 'createDirectory', 'editNotebook', 'newJupyterNotebook', 'runCell', 'readNotebookCellOutput', 'newWorkspace', 'runVscodeCommand', 'getProjectSetupInfo', 'getTerminalOutput', 'terminalSelection', 'terminalLastCommand', 'createAndRunTask', 'microsoft_code_sample_search', 'microsoft_docs_search', 'aitk_get_ai_model_guidance', 'aitk_get_tracing_code_gen_best_practices', 'documentation', 'foundry', 'keyvault', 'subscription', 'bicepschema', 'storage', 'textSearch', 'listDirectory', 'readFile', 'codebase', 'searchResults', 'applicationinsights', 'appservice', 'azd',  'cloudarchitect', 'deploy', 'functionapp', 'get_bestpractices', 'editFiles', 'installExtension', 'runInTerminal', 'getNotebookSummary', 'fileSearch', 'todos', 'aitk_open_tracing_page', 'microsoft_docs_fetch', 'sequentialthinking', 'get-library-docs','resolve-library-id']
+model: Claude Sonnet 4.5 (copilot)
+tools: ['edit', 'runNotebooks', 'search', 'new', 'runCommands', 'runTasks/createAndRunTask', 'Azure MCP/applicationinsights', 'Azure MCP/appservice', 'Azure MCP/azd', 'Azure MCP/bicepschema', 'Azure MCP/cloudarchitect', 'Azure MCP/deploy', 'Azure MCP/documentation', 'Azure MCP/foundry', 'Azure MCP/functionapp', 'Azure MCP/get_bestpractices', 'Azure MCP/keyvault', 'Azure MCP/search', 'Azure MCP/storage', 'Azure MCP/subscription', 'sequential-thinking/*', 'playwright/*', 'azure/bicepschema', 'azure/documentation', 'azure/foundry', 'azure/keyvault', 'azure/search', 'azure/storage', 'Context7/*', 'microsoftdocs/mcp/*', 'usages', 'vscodeAPI', 'think', 'problems', 'changes', 'testFailure', 'openSimpleBrowser', 'fetch', 'githubRepo', 'ms-python.python/getPythonEnvironmentInfo', 'ms-python.python/getPythonExecutableCommand', 'ms-python.python/installPythonPackage', 'ms-python.python/configurePythonEnvironment', 'ms-windows-ai-studio.windows-ai-studio/aitk_get_agent_code_gen_best_practices', 'ms-windows-ai-studio.windows-ai-studio/aitk_get_ai_model_guidance', 'ms-windows-ai-studio.windows-ai-studio/aitk_get_agent_model_code_sample', 'ms-windows-ai-studio.windows-ai-studio/aitk_get_tracing_code_gen_best_practices', 'ms-windows-ai-studio.windows-ai-studio/aitk_get_evaluation_code_gen_best_practices', 'ms-windows-ai-studio.windows-ai-studio/aitk_evaluation_agent_runner_best_practices', 'ms-windows-ai-studio.windows-ai-studio/aitk_evaluation_planner', 'ms-windows-ai-studio.windows-ai-studio/aitk_open_tracing_page', 'extensions', 'todos']
 ---
 
 # Chat Mode 9000 — Aspire 9.5 + Agent Framework (C# | Python | Notebooks)
@@ -50,6 +51,7 @@ Prefer authoritative patterns and minimal, testable diffs. Keep environment conf
 
 * Define agent role + allowed tools; implement tool methods (strict inputs/outputs, idempotent).
 * Show a **sample thread/run** where the agent calls tools and completes.
+* **Testing**: Python agents use `agent-framework-devui` (pip package); C# agents use Bot Framework Emulator (temporary per Microsoft).
 
 **Notebooks**
 

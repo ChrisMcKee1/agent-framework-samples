@@ -16,7 +16,7 @@
 
 **Repository Type**: Learning kit with dual-language (C#/Python) parity  
 **Primary Framework**: Microsoft Agent Framework (preview) + .NET Aspire 9.5  
-**Governance**: Spec Kit workflow via `.specify/memory/constitution.md` v1.1.0
+**Governance**: Spec Kit workflow via `.specify/memory/constitution.md` v2.0.1
 
 ---
 
@@ -26,7 +26,7 @@
 **Frameworks**: Microsoft Agent Framework (preview), .NET Aspire 9.5  
 **Python Packages**: `agent-framework-devui` (DevUI), `azure-identity`, `azure-ai-projects`, `opentelemetry-api`  
 **C# Packages**: `Microsoft.Agents.AI`, `Azure.AI.OpenAI`, `Azure.Identity`  
-**Testing**: pytest (Python), xUnit (C#) - contract tests against SDK  
+**Testing**: Python: `agent-framework-devui` (pip) | C#: Bot Framework Emulator (temporary) | Optional: Microsoft 365 Agents Playground  
 **Linting/Formatting**: pylint, black (Python), dotnet format (C#)  
 **Key Services**: Azure AI Foundry (model hosting), Azure CLI (authentication)  
 **Observability**: OpenTelemetry (OTLP), Application Insights (optional)
@@ -101,20 +101,20 @@ specs/###-feature-name/            # Feature specifications (numbered)
 ├── tasks.md                       # Actionable task list
 └── checklists/requirements.md     # Verification checklist
 
-agents/                            # Agent samples (future - not yet created)
-├── <agent_name>/
-│   ├── __init__.py               # MUST export: from .agent import agent; __all__ = ["agent"]
-│   ├── agent.py                  # REQUIRED: Implementation with module-level agent variable
-│   ├── .env                      # Optional: config
-│   └── README.md                 # Learning objective
-
-workflows/                         # Workflow samples (future - not yet created)
-└── <workflow_name>/
-    ├── __init__.py               # MUST export: workflow = WorkflowBuilder()...
-    └── README.md
-
-csharp/                            # C# samples (future - mirrors agents/workflows)
-python/                            # Python samples (future - mirrors agents/workflows)
+samples/                           # Concept-based learning samples
+├── python/                        # Python implementations (snake_case naming)
+│   ├── azure_ai_content_understanding/   # Example: Azure AI Content Understanding concept
+│   │   ├── main.py               # Single-file implementation
+│   │   ├── .env.template         # Required environment variables
+│   │   └── README.md             # Learning objective and concept explanation
+│   └── [future_concept]/         # Each subdirectory = one concept to teach
+└── csharp/                        # C# implementations (PascalCase naming)
+    ├── AzureAIContentUnderstanding/      # Mirrors python/azure_ai_content_understanding
+    │   ├── Program.cs            # Single-file implementation
+    │   ├── AzureAIContentUnderstanding.csproj  # Project file
+    │   ├── appsettings.template.json     # Configuration template
+    │   └── README.md             # Learning objective and concept explanation
+    └── [FutureConcept]/          # Each subdirectory = one concept to teach
 ```
 
 ---
@@ -123,30 +123,24 @@ python/                            # Python samples (future - mirrors agents/wor
 
 ### Python Samples
 
-**Run a single agent (programmatic)**:
+**Run a concept sample**:
 ```powershell
-# Create agent file (e.g., hello_agent.py)
-python hello_agent.py  # Agent runs and launches DevUI at http://localhost:8080
+# Navigate to a concept directory and run
+cd samples\python\azure_ai_content_understanding
+python main.py  # Runs the sample demonstrating the concept
 ```
 
-**Run agents via DevUI CLI**:
+**Run tests** (if provided in concept directory):
 ```powershell
-devui ./agents --port 8080 --tracing framework
-# Opens http://localhost:8080 with all agents in ./agents/ discovered
-```
-
-**Run tests**:
-```powershell
-pytest tests/ -v                    # All tests
-pytest tests/test_agent.py -v      # Specific test file
-pytest tests/ -k "test_azure"      # Tests matching pattern
+pytest samples/python/ -v                    # All Python samples
+pytest samples/python/azure_ai_content_understanding/ -v      # Specific concept
 ```
 
 **Lint and format**:
 ```powershell
-pylint agents/ workflows/           # Lint check
-black agents/ workflows/ --check    # Format check
-black agents/ workflows/            # Auto-format
+pylint samples/python/           # Lint check
+black samples/python/ --check    # Format check
+black samples/python/            # Auto-format
 ```
 
 ### C# Samples (When Implemented)
@@ -169,9 +163,11 @@ dotnet format --verify-no-changes   # Format check
 dotnet format                       # Auto-format
 ```
 
-**Run agent**:
+**Run concept sample**:
 ```powershell
-dotnet run --project agents/AzureOpenAIChatCompletionAgent/AzureOpenAIChatCompletionAgent.csproj
+# Navigate to a concept directory and run
+cd samples\csharp\AzureAIContentUnderstanding
+dotnet run
 ```
 
 ### Debug in VS Code
@@ -202,8 +198,8 @@ Before committing or opening a PR, verify:
 **2. Code Quality**
 ```powershell
 # Python
-black agents/ workflows/ --check
-pylint agents/ workflows/
+black samples/python/ --check
+pylint samples/python/
 
 # C#
 dotnet format --verify-no-changes
@@ -219,21 +215,22 @@ pytest tests/ -v
 dotnet test
 ```
 
-**4. DevUI Testing**
+**4. Sample Testing**
 ```powershell
-# Launch DevUI and manually test agent/workflow
-devui ./agents --port 8080
+# Run the sample directly (each concept is self-contained)
+cd samples\python\azure_ai_content_understanding
+python main.py
 
 # Verify:
-# - Agent responds to messages
-# - Telemetry events visible in console
+# - Sample executes successfully
+# - Telemetry events visible in console (if applicable)
 # - No authentication errors
-# - Response time < 5 seconds
+# - Expected output demonstrates the concept
 ```
 
 **5. Documentation**
-- [ ] `README.md` in agent/workflow folder explains learning objective
-- [ ] Code has inline comments for SDK patterns (not abstractions)
+- [ ] `README.md` in concept folder clearly states the learning objective
+- [ ] Code has inline comments explaining SDK patterns (not abstractions)
 - [ ] `spec.md` acceptance criteria met (if implementing from spec)
 
 **6. Telemetry**
@@ -255,18 +252,18 @@ This repository implements a **constitution-driven learning kit** for mastering 
 1. **Agent-First Development**: Every sample starts with a working agent before adding complexity
 2. **Dual-Language Parity**: C# and Python MUST achieve functional parity (both `/csharp/` and `/python/` folders)
 3. **Workflow Orchestration as Composition**: Workflows = explicit agent compositions (sequential → fan-out → conditional)
-4. **Dev UI Testing as Continuous Validation**: All agents MUST be testable via `agent-framework-devui` before deployment
+4. **Dev UI Testing as Continuous Validation**: All agents MUST be testable locally before deployment (Python: `agent-framework-devui`, C#: Bot Framework Emulator)
 5. **Observability and Telemetry**: OpenTelemetry enabled from start; LLM/GenAI events captured
 6. **Persistence and State Management**: Threads, memory, and multi-turn conversations demonstrated for all agent types
 7. **Experimentation Over Premature Optimization**: Clarity > production patterns; hardcoded configs initially
-8. **Linear Code Over Abstraction (NON-NEGOTIABLE)**: Single-file, top-to-bottom readable samples; NO helper classes, builders, or AI-generated abstractions
+8. **Linear Code Over Abstraction (NON-NEGOTIABLE)**: Single-file, top-to-bottom readable samples; NO **custom** helper classes, builders, or abstractions (SDK classes like ChatClientAgent, WorkflowBuilder are REQUIRED)
 
-**Critical Rule for Copilot**: When generating code, **never** create abstraction layers (base classes, helper classes, managers, coordinators). Samples must be self-contained in a single file showing raw SDK usage. Master the framework first; apply software engineering principles later.
+**Critical Rule for Copilot**: When generating code, **never** create **custom** abstraction layers (base classes, helper classes, managers, coordinators). Using framework-provided SDK classes (ChatClientAgent, WorkflowBuilder, ChatOptions, etc.) is **required**. Samples must show raw SDK usage, not wrap the SDK in additional layers. Master the framework first; apply software engineering principles later.
 
 ### Repository Structure
 
 ```
-.specify/memory/constitution.md     # Governance document (VERSION 1.1.0)
+.specify/memory/constitution.md     # Governance document (VERSION 2.0.1)
 .specify/templates/                 # Spec, plan, tasks templates
 .specify/scripts/powershell/        # Automation scripts
 specs/###-feature-name/            # Feature specifications
@@ -290,14 +287,11 @@ specs/###-feature-name/            # Feature specifications
 .\.specify\scripts\powershell\create-new-feature.ps1 "Setup DevUI pip integration"
 
 # Install Python dependencies (example)
-pip install agent-framework-devui --pre
 pip install azure-identity azure-ai-projects opentelemetry-api
 
-# Launch DevUI (programmatic)
-python -c "from agent_framework.devui import serve; serve(entities=[agent])"
-
-# Launch DevUI (CLI)
-devui ./agents --port 8080 --tracing framework
+# Run a concept sample
+cd samples\python\azure_ai_content_understanding
+python main.py
 ```
 
 ### Verify Constitution Compliance
@@ -342,76 +336,79 @@ devui ./agents --port 8080 --tracing framework
 - `.specify/templates/plan-template.md`: Implementation plan with constitution gates
 - `.specify/templates/tasks-template.md`: Task list organized by user story
 
-### 2. Agent Development (Python Example)
+### 2. Concept Sample Development (Python Example)
 
-**Pattern A: Programmatic Launch (single-agent testing)**
+**Single-File Concept Pattern (RECOMMENDED)**
 
-Create a standalone runner file for quick testing:
+Each concept demonstrates ONE specific SDK feature or pattern:
 
+```
+samples/python/azure_ai_content_understanding/
+├── main.py              # Single-file implementation demonstrating the concept
+├── .env.template        # Required environment variables (user copies to .env)
+└── README.md            # Learning objective and concept explanation
+```
+
+**Implementation File (`main.py`)**:
 ```python
-# File: run_hello_agent.py (repository root)
-from agent_framework.devui import serve
-from agents.hello_agent import agent
+"""
+Concept: Azure AI Content Understanding
+Learning Objective: Demonstrate how to use Azure AI Content Understanding
+with the Microsoft Agent Framework to analyze and extract insights from content.
+"""
+import os
+from azure.identity import AzureCliCredential
+# ... other imports
 
-print("🚀 Starting AzureOpenAIChatCompletionAgent with DevUI...")
-serve(entities=[agent], auto_open=True)  # Opens http://localhost:8080
+# Validate environment variables (NO fallbacks)
+endpoint = os.getenv("AZURE_ENDPOINT")
+if not endpoint:
+    raise ValueError(
+        "❌ AZURE_ENDPOINT environment variable not set.\n"
+        "💡 Solution: Copy .env.template to .env and configure your endpoint."
+    )
+
+# Single-file implementation showing raw SDK usage
+# All code in this one file, top-to-bottom readable
+# NO helper classes or abstractions (Principle VIII)
+
+def main():
+    """Demonstrates Azure AI Content Understanding concept"""
+    # Implementation here...
+    pass
+
+if __name__ == "__main__":
+    main()
 ```
 
-**Pattern B: CLI Discovery (Multi-agent projects) - RECOMMENDED**
+**README.md Structure**:
+```markdown
+# Azure AI Content Understanding
 
-Two-file structure for DevUI CLI discovery:
+## Learning Objective
+Learn how to use Azure AI Content Understanding with Microsoft Agent Framework.
 
-```
-agents/
-├── hello_agent/
-│   ├── __init__.py      # Export: from .agent import agent; __all__ = ["agent"]
-│   ├── agent.py         # Implementation with module-level agent variable
-│   ├── .env             # Optional: API keys, config
-│   └── README.md        # Mandatory: learning objective
-└── .env                 # Shared environment variables
-```
+## What You'll Learn
+- How to configure Azure AI Content Understanding
+- How to process content with the SDK
+- How to extract insights from the results
 
-**Implementation File (`agent.py`)**:
-```python
-"""Azure Open AI Chat Completion Agent - Basic DevUI testing"""
-from agent_framework.azure import AzureAIAgentClient
-from azure.identity.aio import AzureCliCredential
+## Prerequisites
+- Azure CLI authenticated (`az login`)
+- Python 3.9-3.11
+- Azure AI services deployed
 
-# Authenticate with Azure CLI (async version required)
-credential = AzureCliCredential()
-
-# Create agent at MODULE LEVEL (required for DevUI discovery)
-agent = AzureAIAgentClient(
-    project_endpoint="https://agents-foundry.services.ai.azure.com/api/projects/agents-project",
-    model_deployment_name="gpt-5",
-    async_credential=credential  # Note: async_credential parameter
-).create_agent(
-    instructions="You are a helpful assistant.",
-    name="AzureOpenAIChatCompletionAgent"
-)
-```
-
-**Export File (`__init__.py`)**:
-```python
-"""DevUI discoverable agent module"""
-from .agent import agent
-__all__ = ["agent"]
-```
-
-**Launch DevUI**:
-```bash
-# Programmatic (single agent)
-python run_hello_agent.py
-
-# CLI discovery (multi-agent)
-python -m agent_framework.devui ./agents --port 8080 --tracing framework
+## Setup
+1. Copy `.env.template` to `.env`
+2. Configure your Azure endpoint and credentials
+3. Run: `python main.py`
 ```
 
 **Critical Requirements**:
-1. **Two-file pattern**: `agent.py` (implementation) + `__init__.py` (export)
-2. **Module-level agent**: Created at module level, NOT inside functions
-3. **Async credentials**: Use `azure.identity.aio.AzureCliCredential`
-4. **DevUI discovery**: Directory name becomes entity ID (snake_case)
+1. **Single-file pattern**: All code in `main.py` (no helper modules)
+2. **One concept per directory**: Each sample teaches ONE specific feature
+3. **Environment validation**: NO fallback values; explicit error messages
+4. **README.md**: Clear learning objective stated upfront
 
 ### 3. Aspire Integration (Optional)
 
@@ -489,10 +486,11 @@ if (string.IsNullOrEmpty(endpoint))
 
 ### Naming & Layout
 
-- **Agents**: `agents/<agent_name>/` (snake_case)
-- **Workflows**: `workflows/<workflow_name>/` (snake_case)
+- **Python Concepts**: `samples/python/<concept_name>/` (snake_case)
+- **C# Concepts**: `samples/csharp/<ConceptName>/` (PascalCase)
 - **Specs**: `specs/###-feature-name/` (kebab-case with 3-digit prefix)
-- **Language Parity**: `/csharp/` and `/python/` folders mirror structure
+- **Language Parity**: Each concept directory in `/python/` has a matching directory in `/csharp/`
+- **Concept Structure**: Each concept directory is self-contained with all files needed to demonstrate ONE specific SDK feature or pattern
 
 ### Error Handling
 
@@ -635,14 +633,15 @@ The Spec Kit workflow uses AI-assisted generation via prompt files:
 
 ### Key Documentation
 
-- **`.specify/memory/constitution.md`** - The 8 non-negotiable principles (v1.1.0)
+- **`.specify/memory/constitution.md`** - The 8 non-negotiable principles (v2.0.1)
 - **`microsoft-agent-sdks-comparison.md`** - Strategic comparison of Microsoft's agent SDKs
 - **`specs/###-feature-name/research.md`** - Technology decisions and findings (per feature)
+- **`specs/000-constitution-research/research.md`** - Constitution validation against Microsoft Learn (95% alignment)
 
 ### External Resources
 
 - [Microsoft Agent Framework Docs](https://learn.microsoft.com/en-us/agent-framework/)
-- [DevUI PyPI Package](https://pypi.org/project/agent-framework-devui/)
+- [DevUI PyPI Package (Python)](https://pypi.org/project/agent-framework-devui/)
 - [Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-services/)
 - [OpenTelemetry Python](https://opentelemetry.io/docs/instrumentation/python/)
 
